@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dbr6f6xlb265i"]
+
+[ext_resource type="Script" uid="uid://transition00000002" path="res://Autoload/Transition.gd" id="1_transition_scr"]
+
+[node name="Transition" type="Node2D" unique_id=20000]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 647.0
+script = ExtResource("1_transition_scr")
+
+[node name="Overlay" type="Control" parent="." unique_id=20001]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 647.0
+visible = false
+
+[node name="FadeRect" type="ColorRect" parent="Overlay" unique_id=20002]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 647.0
+color = Color(0, 0, 0, 1)
+
+[node name="HeartLabel" type="Label" parent="Overlay" unique_id=20003]
+layout_mode = 0
+offset_left = 577.0
+offset_top = 323.5
+offset_right = 577.0
+offset_bottom = 323.5
+align = 1
+valign = 1
+autowrap = false
+text = "❤"
+modulate = Color(1, 0.2, 0.4, 0)
+
+[node name="LetterLabel" type="Label" parent="Overlay" unique_id=20004]
+layout_mode = 0
+offset_left = 577.0
+offset_top = 323.5
+offset_right = 577.0
+offset_bottom = 323.5
+align = 1
+valign = 1
+autowrap = false
+text = "✉"
+modulate = Color(0.9, 0.7, 0.4, 0)
+
+[node name="Sparkles" type="Node2D" parent="Overlay" unique_id=20005]

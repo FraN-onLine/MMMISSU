@@ -1,8 +1,12 @@
-extends Node2D
+﻿extends Node2D
 class_name DialogUI
 
+# Preload dependencies so their class_name types resolve when this scene is
+# loaded on its own (via change_scene_to_file).
+var _character_script = preload("res://Characters/character.gd")
+
 # Signals
-signal location_finished  # Emitted when the location has no more runnable events.
+signal location_finished  # Emitted when a location visit ends; the player returns to the map.
 
 # UI nodes
 @onready var name_label = $Name
@@ -17,9 +21,10 @@ signal location_finished  # Emitted when the location has no more runnable event
 var location: dialogs  # The location script (e.g. adminbldg) providing events.
 var characters: Dictionary = {}  # Maps speaker name -> Character resource.
 var current_event_name: String = ""
-var current_event: Array = []
+var current_event: DialogEvent = null
 var current_entry_index: int = 0
 var waiting_for_input: bool = false  # Set true while a regular entry is on screen.
+var _last_speaker: String = ""  # Speaker of the most recent line, for option trust gains.
 
 # Stored option-button callables so they can be disconnected cleanly.
 var _opt1_callable: Callable
@@ -35,8 +40,21 @@ var emotion_to_sprite: Dictionary = {
 	"Flustered": "Flustered",
 }
 
-# Call this to start playing a location. Plays every runnable event in
-# event_priority order, then emits location_finished.
+# Brightness of the speaking slot vs. an occupied idle slot.
+const ACTIVE_SPEAKER_COLOR := Color(1, 1, 1, 1)
+const INACTIVE_SPEAKER_COLOR := Color(0.6, 0.6, 0.6, 1.0)
+
+# Current occupant of each speaker slot ("" when empty) and their last emotion.
+var _slot_speakers := {1: "", 2: ""}
+var _slot_emotions := {1: "Neutral", 2: "Neutral"}
+
+func _ready():
+	# When this scene is loaded standalone, GameData tells us which location to run.
+	if GameData.current_location != null:
+		run_location(GameData.current_location, GameData.characters)
+
+# Call this to start playing a location. Plays the next runnable event (one
+# event per visit), then emits location_finished and returns to the map.
 func run_location(loc: dialogs, chars: Dictionary = {}):
 	location = loc
 	characters = chars
@@ -53,50 +71,68 @@ func _play_next_event():
 		return
 	current_event_name = event_name
 	current_event = location.get_event(event_name)
+	if current_event == null:
+		# No dialog data found; skip to done.
+		location.mark_event_completed(current_event_name)
+		_location_done()
+		return
 	current_entry_index = 0
+	_last_speaker = ""
 	_show_entry()
 
 # Displays the entry at current_entry_index inside current_event.
-# current_event[0] is the prerequisite list; real entries start at index 1.
+# Entries are DialogEntry resources starting at index 0 (no prerequisite header).
 func _show_entry():
-	var entry_index = current_entry_index + 1  # skip the prerequisite list
-	if entry_index >= current_event.size():
-		# Event fully read through. Mark completed and move to next event.
+	if current_event == null:
+		_location_done()
+		return
+	var entries = current_event.entries
+	if current_entry_index >= entries.size():
+		# Event fully read through. Mark completed and return to the map;
+		# the next runnable event plays on the next visit.
 		location.mark_event_completed(current_event_name)
-		_play_next_event()
+		_location_done()
 		return
 
-	var entry = current_event[entry_index]
+	var entry = entries[current_entry_index]
+	if entry == null:
+		current_entry_index += 1
+		_show_entry()
+		return
 
-	# Options branch: entry starts with a string (option text).
-	if typeof(entry) == TYPE_ARRAY and entry.size() > 0 and typeof(entry[0]) == TYPE_STRING:
+	# Options branch.
+	if entry.is_option_branch:
 		_show_options(entry)
 		return
 
-	# Regular dialog entry:
-	# [index, speaker, in_position, dialog, emotion, trust_gain, next_dialog_index, audiofilepath]
-	var speaker: String = entry[1] if entry.size() > 1 else ""
-	var in_position: int = entry[2] if entry.size() > 2 else 1
-	var text: String = entry[3] if entry.size() > 3 else ""
-	var emotion: String = entry[4] if entry.size() > 4 else "Neutral"
-	var trust_gain: float = entry[5] if entry.size() > 5 else 0.0
-	var next_index: int = entry[6] if entry.size() > 6 else -1
+	# Regular dialog entry.
+	var speaker: String = entry.speaker
+	var in_position: int = entry.in_position
+	var text: String = entry.dialog
+	var emotion: String = entry.emotion
+	var trust_gain: float = entry.trust_gain
+	var next_index: int = entry.next_index
 
 	name_label.text = speaker
 	dialog_label.text = text
+	_last_speaker = speaker
 	_apply_trust_gain(speaker, trust_gain)
 	_set_speaker_portrait(speaker, emotion, in_position)
 
+	# Grey out both characters if requested.
+	if entry.grey_out_both:
+		speaker1.modulate = INACTIVE_SPEAKER_COLOR
+		speaker2.modulate = INACTIVE_SPEAKER_COLOR
+
 	# Store where to go next once the player advances.
 	var pending_next: int = next_index
-	if pending_next >= 0 and pending_next < current_event.size():
-		pending_next = pending_next - 1  # -1 because _show_entry adds +1
+	if pending_next >= 0 and pending_next < entries.size():
+		pending_next = pending_next  # DialogEntry indices are direct array positions
 	else:
 		pending_next = current_entry_index + 1
 
 	# Wait for the player to click / press a key before advancing.
 	waiting_for_input = true
-	# Stash the target index on a temporary var for _advance to use.
 	_set_next_target(pending_next)
 
 # Stores the index to jump to when the player advances the current entry.
@@ -113,24 +149,26 @@ func _advance_entry():
 func _input(event: InputEvent):
 	if not waiting_for_input:
 		return
-	if event is InputEventMouseButton or event is InputEventKey:
-		if event.pressed:
-			event.accept()
-			_advance_entry()
+	var key_event := event as InputEventKey
+	if key_event != null and key_event.echo:
+		return
+	if event.is_pressed() and (event is InputEventKey or event is InputEventMouseButton):
+		get_viewport().set_input_as_handled()
+		_advance_entry()
 
 # Shows the two option buttons for an options entry.
-# options entry: ["opt1_text", gain1, next1, "opt2_text", gain2, next2]
-func _show_options(entry: Array):
+# DialogEntry option branch fields: option1_text, option1_gain, option1_next, option2_text, option2_gain, option2_next
+func _show_options(entry: DialogEntry):
 	name_label.text = ""
 	dialog_label.text = ""
 	waiting_for_input = false
 
-	var opt1_text: String = entry[0] if entry.size() > 0 else "Option 1"
-	var opt1_gain: float = entry[1] if entry.size() > 1 else 0.0
-	var opt1_next: int = entry[2] if entry.size() > 2 else -1
-	var opt2_text: String = entry[3] if entry.size() > 3 else "Option 2"
-	var opt2_gain: float = entry[4] if entry.size() > 4 else 0.0
-	var opt2_next: int = entry[5] if entry.size() > 5 else -1
+	var opt1_text: String = entry.option1_text if entry.option1_text != "" else "Option 1"
+	var opt1_gain: float = entry.option1_gain
+	var opt1_next: int = entry.option1_next
+	var opt2_text: String = entry.option2_text if entry.option2_text != "" else "Option 2"
+	var opt2_gain: float = entry.option2_gain
+	var opt2_next: int = entry.option2_next
 
 	option_button_1.text = opt1_text
 	option_button_2.text = opt2_text
@@ -138,9 +176,9 @@ func _show_options(entry: Array):
 	option_button_2.show()
 
 	# Reconnect the option buttons with the new targets.
-	if _opt1_callable:
+	if _opt1_callable.is_valid() and option_button_1.pressed.is_connected(_opt1_callable):
 		option_button_1.pressed.disconnect(_opt1_callable)
-	if _opt2_callable:
+	if _opt2_callable.is_valid() and option_button_2.pressed.is_connected(_opt2_callable):
 		option_button_2.pressed.disconnect(_opt2_callable)
 	_opt1_callable = Callable(self, "_on_option_picked").bind(opt1_gain, opt1_next)
 	_opt2_callable = Callable(self, "_on_option_picked").bind(opt2_gain, opt2_next)
@@ -150,28 +188,49 @@ func _show_options(entry: Array):
 func _on_option_picked(trust_gain: float, next_index: int):
 	option_button_1.hide()
 	option_button_2.hide()
-	if next_index >= 0 and next_index < current_event.size():
-		current_entry_index = next_index - 1
+	waiting_for_input = false
+	_apply_trust_gain(_last_speaker, trust_gain)
+	var entries = current_event.entries if current_event != null else []
+	if next_index >= 0 and next_index < entries.size():
+		current_entry_index = next_index
+		_show_entry()
 	else:
-		# No next index: finish this event and move on.
+		# No next index: finish this event and return to the map.
 		location.mark_event_completed(current_event_name)
-		_play_next_event()
+		_location_done()
 		return
-	_show_entry()
 
 func _set_speaker_portrait(speaker: String, emotion: String, in_position: int):
+	var position: int = in_position if in_position == 1 or in_position == 2 else 1
 	var character: Character = characters.get(speaker, null)
-	var texture: Texture2D = character.get_portrait(emotion) if character else null
+	if character:
+		character.has_met = true
 
-	if in_position == 1:
-		speaker1.texture = texture
-		speaker2.texture = null
-	elif in_position == 2:
-		speaker2.texture = texture
-		speaker1.texture = null
-	else:
-		speaker1.texture = texture
-		speaker2.texture = null
+	var other_position: int = 2 if position == 1 else 1
+	if _slot_speakers[other_position] == speaker:
+		# The speaker moved slots; don't leave a dimmed duplicate behind.
+		_slot_speakers[other_position] = ""
+	_slot_speakers[position] = speaker
+	_slot_emotions[position] = emotion
+
+	_update_speaker_slot(1, position == 1)
+	_update_speaker_slot(2, position == 2)
+
+# Refreshes one speaker slot. The active slot is fully lit; an occupied idle
+# slot stays visible but dimmed so the player sees who else is present.
+func _update_speaker_slot(slot: int, active: bool):
+	var sprite: Sprite2D = speaker1 if slot == 1 else speaker2
+	var slot_speaker: String = _slot_speakers[slot]
+	var character: Character = characters.get(slot_speaker, null)
+	var texture: Texture2D = null
+	if slot_speaker != "" and character:
+		texture = character.get_portrait(_slot_emotions[slot])
+	sprite.texture = texture
+	if texture == null:
+		sprite.hide()
+		return
+	sprite.show()
+	sprite.modulate = ACTIVE_SPEAKER_COLOR if active else INACTIVE_SPEAKER_COLOR
 
 func _apply_trust_gain(speaker: String, gain: float):
 	if gain == 0:
@@ -179,7 +238,6 @@ func _apply_trust_gain(speaker: String, gain: float):
 	var character: Character = characters.get(speaker, null)
 	if character:
 		character.change_trust(gain)
-		character.has_met = true
 
 func _show():
 	visible = true
@@ -192,9 +250,28 @@ func _hide():
 	visible = false
 	speaker1.texture = null
 	speaker2.texture = null
+	speaker1.hide()
+	speaker2.hide()
 	option_button_1.hide()
 	option_button_2.hide()
+	_slot_speakers = {1: "", 2: ""}
+	_slot_emotions = {1: "Neutral", 2: "Neutral"}
 
 func _location_done():
 	_hide()
+	waiting_for_input = false
 	location_finished.emit()
+	# Unlock plotlines for characters met in the admin building intro.
+	if GameData.current_location_name == "adminbldg" and current_event_name == "intro":
+		for name in ["Nicoe", "Casey", "Alleccis"]:
+			var char: Character = GameData.characters.get(name, null)
+			if char:
+				char.plotline_unlocked = true
+	GameData.current_location = null
+	GameData.current_location_name = ""
+	# Return to the map screen with a heart spiral transition.
+	get_tree().call_deferred("Transition.go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.8)
+
+
+
+

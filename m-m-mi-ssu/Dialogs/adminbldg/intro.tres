@@ -1,0 +1,67 @@
+[gd_resource type="DialogEvent" format=3 uid="uid://adminbldg_intro_001"]
+
+[sub_resource type="DialogEntry" id="1"]
+speaker = "Nicoe"
+in_position = 1
+dialog = "Hey! You're the new student, right?"
+emotion = "Happy"
+trust_gain = 1.0
+next_index = 1
+grey_out_both = false
+
+[sub_resource type="DialogEntry" id="2"]
+speaker = "Casey"
+in_position = 2
+dialog = "Welcome to Alma Miss U. I'm Casey."
+emotion = "Neutral"
+trust_gain = 0.5
+next_index = 2
+grey_out_both = false
+
+[sub_resource type="DialogEntry" id="3"]
+speaker = "Alleccis"
+in_position = 1
+dialog = "I-I'm Alleccis! Nice to meet you!"
+emotion = "Flustered"
+trust_gain = 1.0
+next_index = 3
+grey_out_both = false
+
+[sub_resource type="DialogEntry" id="4"]
+speaker = "Nicoe"
+in_position = 1
+dialog = "We were just chatting before class. Want to join us?"
+emotion = "Happy"
+trust_gain = 0.0
+next_index = 4
+grey_out_both = false
+
+[sub_resource type="DialogEntry" id="5"]
+is_option_branch = true
+speaker = ""
+in_position = 1
+dialog = ""
+emotion = "Neutral"
+trust_gain = 0.0
+next_index = -1
+grey_out_both = false
+option1_text = "Sure, I'd love to!"
+option1_gain = 1.0
+option1_next = 5
+option2_text = "Maybe later..."
+option2_gain = 0.0
+option2_next = -1
+
+[sub_resource type="DialogEntry" id="6"]
+speaker = "Nicoe"
+in_position = 1
+dialog = "Great! Let's hang out more soon."
+emotion = "Happy"
+trust_gain = 1.0
+next_index = -1
+grey_out_both = false
+
+[resource]
+event_name = "intro"
+prerequisites = []
+entries = [SubResource("1"), SubResource("2"), SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6")]

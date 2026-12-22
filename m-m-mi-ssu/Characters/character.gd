@@ -4,12 +4,16 @@ class_name Character
 # A dateable character.
 #
 # - name: display name used in the dialog box.
+# - college: the college they belong to (CCIS, CAFSD, COE, CAS, CVM, CBEA, CHS, COD).
 # - portraits: one Texture2D per emotion, matched by the emotion strings used in
 #   the dialog format ("Neutral", "Happy", "Sad", "Angry", "Embarrassed", "Flustered").
 # - current_trust: 0 to 10, stored in 0.5 intervals.
 # - has_met: whether the player has met this character yet.
+# - plotline_unlocked: whether this character's personal story is available.
 
 @export var name: String = ""
+
+@export var college: String = ""
 
 @export var neutral_portrait: Texture2D
 @export var happy_portrait: Texture2D
@@ -22,6 +26,8 @@ class_name Character
 var current_trust: float = 0.0
 
 @export var has_met: bool = false
+
+@export var plotline_unlocked: bool = false
 
 # Returns the portrait texture for the given emotion. Falls back to neutral if
 # the emotion is unknown or the portrait is missing.

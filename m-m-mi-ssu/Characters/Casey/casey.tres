@@ -1,0 +1,16 @@
+[gd_resource type="Character" format=3 uid="uid://char_casey_001"]
+
+[ext_resource type="Texture2D" uid="uid://icon_placeholder_casey" path="res://icon.svg" id="1_icon"]
+
+[resource]
+name = "Casey"
+college = "CAS"
+neutral_portrait = ExtResource("1_icon")
+happy_portrait = ExtResource("1_icon")
+sad_portrait = ExtResource("1_icon")
+angry_portrait = ExtResource("1_icon")
+embarrassed_portrait = ExtResource("1_icon")
+flustered_portrait = ExtResource("1_icon")
+current_trust = 0.0
+has_met = false
+plotline_unlocked = false

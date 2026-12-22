@@ -1,0 +1,15 @@
+[gd_resource type="DialogEvent" format=3 uid="uid://coe_nicoe_intro_001"]
+
+[sub_resource type="DialogEntry" id="1"]
+speaker = "Nicoe"
+in_position = 1
+dialog = "Welcome to the COE plotline! This is a placeholder for Nicoe's story."
+emotion = "Happy"
+trust_gain = 0.0
+next_index = -1
+grey_out_both = false
+
+[resource]
+event_name = "nicoe_intro"
+prerequisites = ["adminbldg.intro"]
+entries = [SubResource("1")]

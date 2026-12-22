@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://ekx1xt2gbxiu"]
+
+[ext_resource type="Script" uid="uid://dialogbuilder000002" path="res://UI/DialogBuilder.gd" id="1_builder_scr"]
+
+[node name="DialogBuilder" type="Control" unique_id=30000]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 647.0
+script = ExtResource("1_builder_scr")
+
+[node name="TitleBar" type="PanelContainer" parent="." unique_id=30001]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1154.0
+offset_bottom = 50.0
+
+[node name="TitleLabel" type="Label" parent="TitleBar" unique_id=30002]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 400.0
+offset_bottom = 40.0
+text = "Alma Miss U — Dialog Builder"
+
+[node name="MainSplit" type="HSplitContainer" parent="." unique_id=30003]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 50.0
+offset_right = 1154.0
+offset_bottom = 647.0
+
+[node name="EventListPanel" type="VBoxContainer" parent="MainSplit" unique_id=30004]
+size_flags_horizontal = 1
+
+[node name="EventListLabel" type="Label" parent="EventListPanel" unique_id=30005]
+text = "Events"
+
+[node name="EventList" type="ItemList" parent="EventListPanel" unique_id=30006]
+custom_minimum_size = Vector2(200, 0)
+expand_icon_cell_text = false
+fixed_column_width = 1
+select_mode = 0
+
+[node name="EventButtons" type="HBoxContainer" parent="EventListPanel" unique_id=30007]
+size_flags_horizontal = 1
+
+[node name="NewEventButton" type="Button" parent="EventButtons" unique_id=30008]
+text = "New Event"
+
+[node name="DeleteEventButton" type="Button" parent="EventButtons" unique_id=30009]
+text = "Delete"
+
+[node name="EditorPanel" type="VBoxContainer" parent="MainSplit" unique_id=30010]
+size_flags_horizontal = 4
+
+[node name="EditorScroll" type="ScrollContainer" parent="EditorPanel" unique_id=30011]
+
+[node name="EditorForm" type="VBoxContainer" parent="EditorScroll" unique_id=30012]
+
+[node name="EventNameLabel" type="Label" parent="EditorForm" unique_id=30013]
+text = "Event Name:"
+
+[node name="EventNameEdit" type="LineEdit" parent="EditorForm" unique_id=30014]
+
+[node name="PrereqsLabel" type="Label" parent="EditorForm" unique_id=30015]
+text = "Prerequisites (comma-separated event names):"
+
+[node name="PrereqsEdit" type="LineEdit" parent="EditorForm" unique_id=30016]
+
+[node name="EntriesLabel" type="Label" parent="EditorForm" unique_id=30017]
+text = "Dialog Entries:"
+
+[node name="EntriesList" type="ItemList" parent="EditorForm" unique_id=30018]
+custom_minimum_size = Vector2(0, 200)
+expand_icon_cell_text = false
+fixed_column_width = 1
+select_mode = 0
+
+[node name="EntryButtons" type="HBoxContainer" parent="EditorForm" unique_id=30019]
+size_flags_horizontal = 1
+
+[node name="AddEntryButton" type="Button" parent="EntryButtons" unique_id=30020]
+text = "Add Entry"
+
+[node name="RemoveEntryButton" type="Button" parent="EntryButtons" unique_id=30021]
+text = "Remove Entry"
+
+[node name="EntryEditor" type="PanelContainer" parent="EditorForm" unique_id=30022]
+
+[node name="EntryEditorForm" type="VBoxContainer" parent="EntryEditor" unique_id=30023]
+
+[node name="EntryTypeLabel" type="Label" parent="EntryEditorForm" unique_id=30024]
+text = "Entry Type:"
+
+[node name="EntryTypeCombo" type="OptionButton" parent="EntryEditorForm" unique_id=30025]
+
+[node name="SpeakerLabel" type="Label" parent="EntryEditorForm" unique_id=30026]
+text = "Speaker:"
+
+[node name="SpeakerEdit" type="LineEdit" parent="EntryEditorForm" unique_id=30027]
+
+[node name="PositionLabel" type="Label" parent="EntryEditorForm" unique_id=30028]
+text = "Speaker Position (1=Left, 2=Right):"
+
+[node name="PositionSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30029]
+min = 1.0
+max = 2.0
+step = 1.0
+value = 1.0
+
+[node name="DialogLabel" type="Label" parent="EntryEditorForm" unique_id=30030]
+text = "Dialog Text:"
+
+[node name="DialogEdit" type="TextEdit" parent="EntryEditorForm" unique_id=30031]
+custom_minimum_size = Vector2(0, 80)
+
+[node name="EmotionLabel" type="Label" parent="EntryEditorForm" unique_id=30032]
+text = "Emotion:"
+
+[node name="EmotionCombo" type="OptionButton" parent="EntryEditorForm" unique_id=30033]
+
+[node name="TrustGainLabel" type="Label" parent="EntryEditorForm" unique_id=30034]
+text = "Trust Gain:"
+
+[node name="TrustGainSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30035]
+min = -10.0
+max = 10.0
+step = 0.5
+value = 0.0
+
+[node name="NextIndexLabel" type="Label" parent="EntryEditorForm" unique_id=30036]
+text = "Next Entry Index (-1 = end):"
+
+[node name="NextIndexSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30037]
+min = -1.0
+max = 1000.0
+step = 1.0
+value = -1.0
+
+[node name="GreyOutCheck" type="CheckBox" parent="EntryEditorForm" unique_id=30038]
+text = "Grey out both characters (no active speaker)"
+
+[node name="AudioLabel" type="Label" parent="EntryEditorForm" unique_id=30039]
+text = "Audio File Path (optional):"
+
+[node name="AudioEdit" type="LineEdit" parent="EntryEditorForm" unique_id=30040]
+
+[node name="Option1Label" type="Label" parent="EntryEditorForm" unique_id=30041]
+text = "Option 1 Text:"
+
+[node name="Option1Edit" type="LineEdit" parent="EntryEditorForm" unique_id=30042]
+
+[node name="Option1GainLabel" type="Label" parent="EntryEditorForm" unique_id=30043]
+text = "Option 1 Trust Gain:"
+
+[node name="Option1GainSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30044]
+min = -10.0
+max = 10.0
+step = 0.5
+value = 0.0
+
+[node name="Option1NextLabel" type="Label" parent="EntryEditorForm" unique_id=30045]
+text = "Option 1 Next Index:"
+
+[node name="Option1NextSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30046]
+min = -1.0
+max = 1000.0
+step = 1.0
+value = -1.0
+
+[node name="Option2Label" type="Label" parent="EntryEditorForm" unique_id=30047]
+text = "Option 2 Text:"
+
+[node name="Option2Edit" type="LineEdit" parent="EntryEditorForm" unique_id=30048]
+
+[node name="Option2GainLabel" type="Label" parent="EntryEditorForm" unique_id=30049]
+text = "Option 2 Trust Gain:"
+
+[node name="Option2GainSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30050]
+min = -10.0
+max = 10.0
+step = 0.5
+value = 0.0
+
+[node name="Option2NextLabel" type="Label" parent="EntryEditorForm" unique_id=30051]
+text = "Option 2 Next Index:"
+
+[node name="Option2NextSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30052]
+min = -1.0
+max = 1000.0
+step = 1.0
+value = -1.0
+
+[node name="SaveButton" type="Button" parent="EditorForm" unique_id=30053]
+text = "Save Event to .tres"
+
+[node name="StatusLabel" type="Label" parent="EditorForm" unique_id=30054]
+text = "Ready"

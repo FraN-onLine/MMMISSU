@@ -1,0 +1,15 @@
+[gd_resource type="DialogEvent" format=3 uid="uid://cas_casey_intro_001"]
+
+[sub_resource type="DialogEntry" id="1"]
+speaker = "Casey"
+in_position = 1
+dialog = "Welcome to the CAS plotline! This is a placeholder for Casey's story."
+emotion = "Neutral"
+trust_gain = 0.0
+next_index = -1
+grey_out_both = false
+
+[resource]
+event_name = "casey_intro"
+prerequisites = ["adminbldg.intro"]
+entries = [SubResource("1")]

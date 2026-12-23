@@ -14,15 +14,16 @@ offset_left = 250.0
 offset_top = 60.0
 offset_right = 904.0
 offset_bottom = 160.0
-bbcode_text = "[center][size=64]M-M-MiSSU[/size][/center]"
+bbcode_enabled = true
+text = "[center][font_size=64]Alma Miss U[/font_size][/center]"
 
 [node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=10002]
 layout_mode = 0
 anchors_preset = 0
 offset_left = 477.0
-offset_top = 250.0
+offset_top = 230.0
 offset_right = 677.0
-offset_bottom = 520.0
+offset_bottom = 570.0
 spacing = 16.0
 
 [node name="NewGameButton" type="Button" parent="ButtonContainer" unique_id=10003]
@@ -36,6 +37,9 @@ text = "Load Game"
 
 [node name="SaveButton" type="Button" parent="ButtonContainer" unique_id=10006]
 text = "Save Game"
+
+[node name="DialogueBuilderButton" type="Button" parent="ButtonContainer"]
+text = "Dialogue Builder"
 
 [node name="QuitButton" type="Button" parent="ButtonContainer" unique_id=10007]
 text = "Quit"
@@ -121,6 +125,19 @@ text = "Load"
 
 [node name="SaveButton3" type="Button" parent="Row3" unique_id=10025]
 text = "Save"
+
+[node name="Row4" type="HBoxContainer" parent="SlotRows"]
+
+[node name="SlotLabel4" type="Label" parent="Row4"]
+custom_minimum_size = Vector2(100, 0)
+text = "Autosave"
+
+[node name="InfoLabel4" type="Label" parent="Row4"]
+custom_minimum_size = Vector2(400, 0)
+text = "Empty"
+
+[node name="LoadButton4" type="Button" parent="Row4"]
+text = "Load"
 
 [node name="BackButton" type="Button" parent="SaveLoadPanel" unique_id=10026]
 layout_mode = 0

@@ -9,6 +9,8 @@ class_name DialogEvent
 
 @export var event_name: String = ""
 @export var prerequisites: Array = []
+@export var required_flags: Array[String] = []
+@export var unlock_flags: Array[String] = []
 @export var entries: Array = []  # Array[DialogEntry]
 
 # Looks up a DialogEntry by its index field.

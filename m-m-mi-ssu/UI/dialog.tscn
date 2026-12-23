@@ -4,39 +4,106 @@
 [ext_resource type="Script" uid="uid://dlxhtb8cpts86" path="res://UI/dialog.gd" id="2_dlgscr"]
 [ext_resource type="Texture2D" uid="uid://bo0eenr0a5tm5" path="res://Assets/Locations/Admin.png" id="3_6byeb"]
 
+[sub_resource type="StyleBoxFlat" id="DialogPanelStyle"]
+bg_color = Color(0.13, 0.045, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.67, 0.78, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 12
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="NamePlateStyle"]
+bg_color = Color(0.32, 0.1, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.58, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ChoiceButtonStyle"]
+bg_color = Color(0.34, 0.12, 0.27, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.86, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="ChoiceButtonHoverStyle"]
+bg_color = Color(0.53, 0.19, 0.38, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.68, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Node2D" type="Node2D" unique_id=1920365468]
 script = ExtResource("2_dlgscr")
 
 [node name="Name" type="Label" parent="." unique_id=1035318969]
 offset_left = 82.0
 offset_top = 330.0
-offset_right = 158.0
-offset_bottom = 353.0
-text = "FRANCCIS"
+offset_right = 280.0
+offset_bottom = 367.0
+z_index = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 21
+text = "Speaker"
 
 [node name="Panel" type="Panel" parent="." unique_id=1004762868]
 offset_left = 37.0
 offset_top = 364.0
 offset_right = 1124.0
 offset_bottom = 628.0
+theme_override_styles/panel = SubResource("DialogPanelStyle")
+
+[node name="NamePlate" type="Panel" parent="."]
+offset_left = 62.0
+offset_top = 328.0
+offset_right = 296.0
+offset_bottom = 370.0
+theme_override_styles/panel = SubResource("NamePlateStyle")
 
 [node name="Dialog" type="Label" parent="." unique_id=617326214]
-offset_left = 66.0
-offset_top = 378.0
-offset_right = 142.0
-offset_bottom = 401.0
-text = "FRANCCIS"
+offset_left = 69.0
+offset_top = 390.0
+offset_right = 1090.0
+offset_bottom = 594.0
+custom_minimum_size = Vector2(1000, 170)
+theme_override_colors/font_color = Color(1, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 24
+text = "Dialogue goes here."
+autowrap_mode = 3
+vertical_alignment = 1
 
 [node name="Speaker1" type="Sprite2D" parent="." unique_id=2095098626]
 z_index = -1
-position = Vector2(892.99994, 242)
-scale = Vector2(2.6171875, 2.7421875)
+position = Vector2(281.0, 275.0)
+scale = Vector2(0.28, 0.28)
 texture = ExtResource("1_f8kg0")
 
 [node name="Speaker2" type="Sprite2D" parent="." unique_id=1695997363]
 z_index = -1
-position = Vector2(281.00006, 243)
-scale = Vector2(2.6171875, 2.7421875)
+position = Vector2(893.0, 275.0)
+scale = Vector2(0.28, 0.28)
 texture = ExtResource("1_f8kg0")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=428875595]
@@ -46,15 +113,23 @@ scale = Vector2(1.8000001, 1.3479167)
 texture = ExtResource("3_6byeb")
 
 [node name="OptionButton1" type="Button" parent="." unique_id=1453609374]
-offset_left = 957.0
-offset_top = 314.0
-offset_right = 1028.0
-offset_bottom = 345.0
-text = "Option2"
+offset_left = 357.0
+offset_top = 488.0
+offset_right = 797.0
+offset_bottom = 532.0
+theme_override_colors/font_color = Color(1, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("ChoiceButtonStyle")
+theme_override_styles/hover = SubResource("ChoiceButtonHoverStyle")
+text = "Option 1"
 
 [node name="OptionButton2" type="Button" parent="." unique_id=2098509778]
-offset_left = 958.0
-offset_top = 275.0
-offset_right = 1029.0
-offset_bottom = 306.0
-text = "Option1"
+offset_left = 357.0
+offset_top = 540.0
+offset_right = 797.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(1, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("ChoiceButtonStyle")
+theme_override_styles/hover = SubResource("ChoiceButtonHoverStyle")
+text = "Option 2"

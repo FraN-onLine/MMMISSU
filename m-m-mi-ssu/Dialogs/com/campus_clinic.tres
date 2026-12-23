@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogEvent" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://UI/DialogEvent.gd" id="1_dialog_event"]
+[ext_resource type="Script" path="res://UI/DialogEntry.gd" id="2_dialog_entry"]
+
+[sub_resource type="Resource" id="1"]
+script = ExtResource("2_dialog_entry")
+speaker = "Cody"
+in_position = 1
+dialog = "The College of Medicine courtyard smells faintly of rain and coffee. Cody looks up from his notes. \"I was about to take a break. Want to keep me company?\""
+emotion = "Happy"
+trust_gain = 0.5
+next_index = 1
+
+[sub_resource type="Resource" id="2"]
+script = ExtResource("2_dialog_entry")
+index = 1
+is_option_branch = true
+option1_text = "Sure, let's talk."
+option1_gain = 1.0
+option1_flags_to_set = Array[String](["route_cody_unlocked", "cody_first_break"])
+option2_text = "Tell me what you're studying."
+option2_gain = 0.5
+option2_flags_to_set = Array[String](["route_cody_unlocked", "cody_study_chat"])
+
+[resource]
+script = ExtResource("1_dialog_event")
+event_name = "campus_clinic"
+prerequisites = ["adminbldg.intro"]
+entries = [SubResource("1"), SubResource("2")]

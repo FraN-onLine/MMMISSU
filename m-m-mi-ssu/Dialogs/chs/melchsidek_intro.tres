@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DialogEvent" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://UI/DialogEvent.gd" id="1_dialog_event"]
+[ext_resource type="Script" path="res://UI/DialogEntry.gd" id="2_dialog_entry"]
+
+[sub_resource type="Resource" id="1"]
+script = ExtResource("2_dialog_entry")
+speaker = "Melchsidek"
+in_position = 1
+dialog = "Welcome to the CHS route! This is a placeholder for Melchsidek's story."
+emotion = "Happy"
+next_index = -1
+
+[resource]
+script = ExtResource("1_dialog_event")
+event_name = "melchsidek_intro"
+prerequisites = ["adminbldg.intro"]
+required_flags = Array[String](["route_melchsidek_unlocked"])
+entries = [SubResource("1")]

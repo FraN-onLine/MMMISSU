@@ -1,16 +1,18 @@
-[gd_resource type="Character" format=3 uid="uid://char_vethany_001"]
+[gd_resource type="Resource" script_class="Character" load_steps=3 format=3]
 
-[ext_resource type="Texture2D" uid="uid://icon_placeholder_vethany" path="res://icon.svg" id="1_icon"]
+[ext_resource type="Texture2D" path="res://Assets/Characters/Vethany/Vethany.png" id="1_portrait"]
+[ext_resource type="Script" path="res://Characters/character.gd" id="2_character"]
 
 [resource]
+script = ExtResource("2_character")
 name = "Vethany"
 college = "CVM"
-neutral_portrait = ExtResource("1_icon")
-happy_portrait = ExtResource("1_icon")
-sad_portrait = ExtResource("1_icon")
-angry_portrait = ExtResource("1_icon")
-embarrassed_portrait = ExtResource("1_icon")
-flustered_portrait = ExtResource("1_icon")
+neutral_portrait = ExtResource("1_portrait")
+happy_portrait = ExtResource("1_portrait")
+sad_portrait = ExtResource("1_portrait")
+angry_portrait = ExtResource("1_portrait")
+embarrassed_portrait = ExtResource("1_portrait")
+flustered_portrait = ExtResource("1_portrait")
 current_trust = 0.0
 has_met = false
 plotline_unlocked = false

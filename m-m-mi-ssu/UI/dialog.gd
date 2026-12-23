@@ -43,18 +43,20 @@ var emotion_to_sprite: Dictionary = {
 # Brightness of the speaking slot vs. an occupied idle slot.
 const ACTIVE_SPEAKER_COLOR := Color(1, 1, 1, 1)
 const INACTIVE_SPEAKER_COLOR := Color(0.6, 0.6, 0.6, 1.0)
+const PORTRAIT_ASSET_NAMES := {"Alleccis": "Aleccis", "Cod": "Cody"}
 
 # Current occupant of each speaker slot ("" when empty) and their last emotion.
 var _slot_speakers := {1: "", 2: ""}
 var _slot_emotions := {1: "Neutral", 2: "Neutral"}
+var _portrait_cache: Dictionary = {}
 
 func _ready():
 	# When this scene is loaded standalone, GameData tells us which location to run.
 	if GameData.current_location != null:
 		run_location(GameData.current_location, GameData.characters)
 
-# Call this to start playing a location. Plays the next runnable event (one
-# event per visit), then emits location_finished and returns to the map.
+# Call this to start a location. Runnable events play in priority order before
+# the scene returns to the map.
 func run_location(loc: dialogs, chars: Dictionary = {}):
 	location = loc
 	characters = chars
@@ -88,10 +90,9 @@ func _show_entry():
 		return
 	var entries = current_event.entries
 	if current_entry_index >= entries.size():
-		# Event fully read through. Mark completed and return to the map;
-		# the next runnable event plays on the next visit.
-		location.mark_event_completed(current_event_name)
-		_location_done()
+		# Continue through any later events whose prerequisites are now met.
+		_complete_current_event()
+		_play_next_event()
 		return
 
 	var entry = entries[current_entry_index]
@@ -166,9 +167,11 @@ func _show_options(entry: DialogEntry):
 	var opt1_text: String = entry.option1_text if entry.option1_text != "" else "Option 1"
 	var opt1_gain: float = entry.option1_gain
 	var opt1_next: int = entry.option1_next
+	var opt1_flags: Array = entry.option1_flags_to_set
 	var opt2_text: String = entry.option2_text if entry.option2_text != "" else "Option 2"
 	var opt2_gain: float = entry.option2_gain
 	var opt2_next: int = entry.option2_next
+	var opt2_flags: Array = entry.option2_flags_to_set
 
 	option_button_1.text = opt1_text
 	option_button_2.text = opt2_text
@@ -180,25 +183,25 @@ func _show_options(entry: DialogEntry):
 		option_button_1.pressed.disconnect(_opt1_callable)
 	if _opt2_callable.is_valid() and option_button_2.pressed.is_connected(_opt2_callable):
 		option_button_2.pressed.disconnect(_opt2_callable)
-	_opt1_callable = Callable(self, "_on_option_picked").bind(opt1_gain, opt1_next)
-	_opt2_callable = Callable(self, "_on_option_picked").bind(opt2_gain, opt2_next)
+	_opt1_callable = Callable(self, "_on_option_picked").bind(opt1_gain, opt1_next, opt1_flags)
+	_opt2_callable = Callable(self, "_on_option_picked").bind(opt2_gain, opt2_next, opt2_flags)
 	option_button_1.pressed.connect(_opt1_callable)
 	option_button_2.pressed.connect(_opt2_callable)
 
-func _on_option_picked(trust_gain: float, next_index: int):
+func _on_option_picked(trust_gain: float, next_index: int, flags_to_set: Array):
 	option_button_1.hide()
 	option_button_2.hide()
 	waiting_for_input = false
 	_apply_trust_gain(_last_speaker, trust_gain)
+	GameData.set_flags(flags_to_set)
 	var entries = current_event.entries if current_event != null else []
 	if next_index >= 0 and next_index < entries.size():
 		current_entry_index = next_index
 		_show_entry()
 	else:
-		# No next index: finish this event and return to the map.
-		location.mark_event_completed(current_event_name)
-		_location_done()
-		return
+		# No next index: finish this event and continue to the next eligible one.
+		_complete_current_event()
+		_play_next_event()
 
 func _set_speaker_portrait(speaker: String, emotion: String, in_position: int):
 	var position: int = in_position if in_position == 1 or in_position == 2 else 1
@@ -221,16 +224,36 @@ func _set_speaker_portrait(speaker: String, emotion: String, in_position: int):
 func _update_speaker_slot(slot: int, active: bool):
 	var sprite: Sprite2D = speaker1 if slot == 1 else speaker2
 	var slot_speaker: String = _slot_speakers[slot]
-	var character: Character = characters.get(slot_speaker, null)
-	var texture: Texture2D = null
-	if slot_speaker != "" and character:
-		texture = character.get_portrait(_slot_emotions[slot])
+	var texture: Texture2D = _get_portrait_texture(slot_speaker, _slot_emotions[slot])
 	sprite.texture = texture
 	if texture == null:
 		sprite.hide()
 		return
 	sprite.show()
 	sprite.modulate = ACTIVE_SPEAKER_COLOR if active else INACTIVE_SPEAKER_COLOR
+
+func _get_portrait_texture(speaker: String, emotion: String) -> Texture2D:
+	if speaker == "":
+		return null
+	var character: Character = characters.get(speaker, null)
+	if character != null:
+		var character_portrait := character.get_portrait(emotion)
+		if character_portrait != null:
+			return character_portrait
+	if _portrait_cache.has(speaker):
+		return _portrait_cache[speaker]
+
+	var asset_name: String = str(PORTRAIT_ASSET_NAMES.get(speaker, speaker))
+	var portrait_path := "res://Assets/Characters/%s/%s.png" % [asset_name, asset_name]
+	if not ResourceLoader.exists(portrait_path):
+		push_error("Dialogue: no portrait found for '%s' at %s" % [speaker, portrait_path])
+		_portrait_cache[speaker] = null
+		return null
+	var portrait := load(portrait_path) as Texture2D
+	if portrait == null:
+		push_error("Dialogue: failed to load portrait for '%s' from %s" % [speaker, portrait_path])
+	_portrait_cache[speaker] = portrait
+	return portrait
 
 func _apply_trust_gain(speaker: String, gain: float):
 	if gain == 0:
@@ -257,20 +280,29 @@ func _hide():
 	_slot_speakers = {1: "", 2: ""}
 	_slot_emotions = {1: "Neutral", 2: "Neutral"}
 
+func _complete_current_event() -> void:
+	location.mark_event_completed(current_event_name)
+	if current_event != null:
+		GameData.set_flags(current_event.unlock_flags)
+	if GameData.current_location_name == "adminbldg" and current_event_name in ["intro", "first_meeting"]:
+		GameData.set_flag("intro_complete")
+	GameData.save_autosave()
+
 func _location_done():
 	_hide()
 	waiting_for_input = false
 	location_finished.emit()
-	# Unlock plotlines for characters met in the admin building intro.
-	if GameData.current_location_name == "adminbldg" and current_event_name == "intro":
+	if GameData.current_location_name == "adminbldg" and GameData.has_flag("intro_complete"):
 		for name in ["Nicoe", "Casey", "Alleccis"]:
 			var char: Character = GameData.characters.get(name, null)
 			if char:
+				GameData.set_flag("route_%s_unlocked" % name.to_snake_case())
 				char.plotline_unlocked = true
+	GameData.save_autosave()
 	GameData.current_location = null
 	GameData.current_location_name = ""
 	# Return to the map screen with a heart spiral transition.
-	get_tree().call_deferred("Transition.go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.8)
+	Transition.call_deferred("go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
 
 
 

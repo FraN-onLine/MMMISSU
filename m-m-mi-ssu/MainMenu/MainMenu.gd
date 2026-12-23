@@ -1,7 +1,7 @@
 extends Control
 class_name MainMenu
 
-# Main menu for M-M-MiSSU.
+# Main menu for Alma Miss U.
 # Handles New Game, Continue (latest save), Save / Load slots and Quit.
 # The map scene can also return here via its "Main Menu" button.
 
@@ -9,6 +9,7 @@ class_name MainMenu
 @onready var continue_button = $ButtonContainer/ContinueButton
 @onready var load_button = $ButtonContainer/LoadButton
 @onready var save_button = $ButtonContainer/SaveButton
+@onready var dialogue_builder_button = $ButtonContainer/DialogueBuilderButton
 @onready var quit_button = $ButtonContainer/QuitButton
 
 @onready var slot_panel = $SaveLoadPanel
@@ -28,10 +29,11 @@ func _ready():
 	continue_button.pressed.connect(_on_continue_pressed)
 	load_button.pressed.connect(_on_load_menu_pressed)
 	save_button.pressed.connect(_on_save_menu_pressed)
+	dialogue_builder_button.pressed.connect(_on_dialogue_builder_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	back_button.pressed.connect(_on_back_pressed)
 
-	for slot in range(1, 4):
+	for slot in range(1, GameData.AUTOSAVE_SLOT + 1):
 		_connect_slot_buttons(slot)
 
 	_update_continue_button()
@@ -40,7 +42,7 @@ func _ready():
 # Starts a brand new game and opens the map.
 func _on_new_game_pressed():
 	GameData.reset_game()
-	get_tree().call_deferred("Transition.go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.8)
+	Transition.call_deferred("go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
 
 # Continues from the newest save slot.
 func _on_continue_pressed():
@@ -48,7 +50,7 @@ func _on_continue_pressed():
 	if slot < 0:
 		return
 	if GameData.load_game(slot):
-		get_tree().call_deferred("Transition.go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.8)
+		Transition.call_deferred("go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
 
 # Opens the slot panel in save mode.
 func _on_save_menu_pressed():
@@ -56,6 +58,9 @@ func _on_save_menu_pressed():
 	slot_panel_title.text = "Save Game"
 	slot_panel.show()
 	_refresh_slot_info()
+
+func _on_dialogue_builder_pressed():
+	Transition.call_deferred("go_to", "res://UI/DialogBuilder.tscn", Transition.TYPE_LETTER, 0.8)
 
 # Opens the slot panel in load mode.
 func _on_load_menu_pressed():
@@ -74,7 +79,7 @@ func _on_quit_pressed():
 # Loads the chosen slot and opens the map.
 func _on_slot_load_pressed(slot: int):
 	if GameData.load_game(slot):
-		get_tree().call_deferred("Transition.go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.8)
+		Transition.call_deferred("go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
 
 # Saves the current game to the chosen slot and refreshes the slot info.
 func _on_slot_save_pressed(slot: int):
@@ -91,7 +96,7 @@ func _connect_slot_buttons(slot: int):
 	var slot_save_button = row.get_node_or_null("SaveButton" + str(slot))
 	if slot_load_button != null:
 		slot_load_button.pressed.connect(_on_slot_load_pressed.bind(slot))
-	if slot_save_button != null:
+	if slot_save_button != null and slot <= GameData.SAVE_SLOT_COUNT:
 		slot_save_button.pressed.connect(_on_slot_save_pressed.bind(slot))
 
 # Enables Continue only when at least one save slot exists.
@@ -103,18 +108,21 @@ func _update_continue_button():
 func _refresh_slot_info():
 	if slot_rows == null:
 		return
-	for slot in range(1, 4):
+	for slot in range(1, GameData.AUTOSAVE_SLOT + 1):
 		var row = slot_rows.get_node_or_null("Row" + str(slot))
 		if row == null:
 			continue
 		var slot_label = row.get_node_or_null("SlotLabel" + str(slot))
 		var info_label = row.get_node_or_null("InfoLabel" + str(slot))
 		var slot_load_button = row.get_node_or_null("LoadButton" + str(slot))
+		var slot_save_button = row.get_node_or_null("SaveButton" + str(slot))
 		var info = GameData.get_save_info(slot)
 		if slot_label != null:
-			slot_label.text = "Slot %d" % [slot]
+			slot_label.text = "Autosave" if slot == GameData.AUTOSAVE_SLOT else "Slot %d" % [slot]
 		if slot_load_button != null:
-			slot_load_button.disabled = not info.exists
+			slot_load_button.disabled = not info.exists or _mode == "save"
+		if slot_save_button != null:
+			slot_save_button.disabled = _mode == "load"
 		if info_label != null:
 			if info.exists:
 				var location: String = info.location

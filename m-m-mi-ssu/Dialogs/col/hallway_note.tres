@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogEvent" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://UI/DialogEvent.gd" id="1_dialog_event"]
+[ext_resource type="Script" path="res://UI/DialogEntry.gd" id="2_dialog_entry"]
+
+[sub_resource type="Resource" id="1"]
+script = ExtResource("2_dialog_entry")
+speaker = "Melchsidek"
+in_position = 1
+dialog = "Debate flyers line the College of Law hallway. Melchsidek pauses by a note that says \"listen first.\" \"What do you think makes a good argument?\""
+emotion = "Neutral"
+trust_gain = 0.5
+next_index = 1
+
+[sub_resource type="Resource" id="2"]
+script = ExtResource("2_dialog_entry")
+index = 1
+is_option_branch = true
+option1_text = "Understanding the other person."
+option1_gain = 1.0
+option1_flags_to_set = Array[String](["route_melchsidek_unlocked", "melchsidek_listened"])
+option2_text = "Knowing when to change your mind."
+option2_gain = 0.5
+option2_flags_to_set = Array[String](["route_melchsidek_unlocked", "melchsidek_open_minded"])
+
+[resource]
+script = ExtResource("1_dialog_event")
+event_name = "hallway_note"
+prerequisites = ["adminbldg.intro"]
+entries = [SubResource("1"), SubResource("2")]

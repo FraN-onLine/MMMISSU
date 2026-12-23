@@ -23,7 +23,7 @@ offset_left = 346.0
 offset_top = 58.0
 offset_right = 443.0
 offset_bottom = 118.0
-text = "Libarary"
+text = "Library"
 
 [node name="CCISButton" type="Button" parent="." unique_id=1921985639]
 layout_mode = 0
@@ -49,13 +49,21 @@ offset_right = 114.0
 offset_bottom = 327.0
 text = "COE"
 
-[node name="CAFSDCVMButton" type="Button" parent="." unique_id=455284292]
+[node name="CAFSDButton" type="Button" parent="." unique_id=455284292]
 layout_mode = 0
 offset_left = 590.0
 offset_top = 267.0
 offset_right = 687.0
 offset_bottom = 327.0
-text = "CAFSD-CVM"
+text = "CAFSD"
+
+[node name="CVMButton" type="Button" parent="." unique_id=30069]
+layout_mode = 0
+offset_left = 590.0
+offset_top = 177.0
+offset_right = 687.0
+offset_bottom = 237.0
+text = "CVM"
 
 [node name="TeatroButton" type="Button" parent="." unique_id=197493848]
 layout_mode = 0
@@ -105,31 +113,15 @@ offset_right = 1028.0
 offset_bottom = 153.0
 text = "CHS"
 
-[node name="CasButton" type="Button" parent="." unique_id=2100000001]
+[node name="CODButton" type="Button" parent="." unique_id=30070]
 layout_mode = 0
-offset_left = 17.0
+offset_left = 825.0
 offset_top = 93.0
-offset_right = 114.0
+offset_right = 923.0
 offset_bottom = 153.0
-text = "CAS"
+text = "COD"
 
-[node name="CoeButton" type="Button" parent="." unique_id=2100000002]
-layout_mode = 0
-offset_left = 261.0
-offset_top = 93.0
-offset_right = 358.0
-offset_bottom = 153.0
-text = "COE"
-
-[node name="CcisButton" type="Button" parent="." unique_id=2100000003]
-layout_mode = 0
-offset_left = 143.0
-offset_top = 177.0
-offset_right = 240.0
-offset_bottom = 237.0
-text = "CCIS"
-
-[node name="MainMenuButton" type="Button" parent="." unique_id=9876543210]
+[node name="MainMenuButton" type="Button" parent="." unique_id=1286608618]
 layout_mode = 0
 offset_left = 1020.0
 offset_top = 10.0

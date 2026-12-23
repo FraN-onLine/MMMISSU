@@ -1,202 +1,609 @@
-[gd_scene format=3 uid="uid://ekx1xt2gbxiu"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://dialogbuilder000002" path="res://UI/DialogBuilder.gd" id="1_builder_scr"]
+[ext_resource type="Script" path="res://UI/DialogBuilder.gd" id="1_builder_scr"]
 
-[node name="DialogBuilder" type="Control" unique_id=30000]
+[node name="DialogBuilder" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1154.0
-offset_bottom = 647.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_builder_scr")
 
-[node name="TitleBar" type="PanelContainer" parent="." unique_id=30001]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 1154.0
-offset_bottom = 50.0
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="TitleLabel" type="Label" parent="TitleBar" unique_id=30002]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 10.0
-offset_right = 400.0
-offset_bottom = 40.0
-text = "Alma Miss U — Dialog Builder"
+[node name="TitleBar" type="PanelContainer" parent="MainLayout"]
+layout_mode = 2
 
-[node name="MainSplit" type="HSplitContainer" parent="." unique_id=30003]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 0.0
-offset_top = 50.0
-offset_right = 1154.0
-offset_bottom = 647.0
+[node name="TitleContent" type="HBoxContainer" parent="MainLayout/TitleBar"]
+layout_mode = 2
 
-[node name="EventListPanel" type="VBoxContainer" parent="MainSplit" unique_id=30004]
-size_flags_horizontal = 1
+[node name="TitleLabel" type="Label" parent="MainLayout/TitleBar/TitleContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Alma Miss U — Dialogue Workshop"
+horizontal_alignment = 1
 
-[node name="EventListLabel" type="Label" parent="EventListPanel" unique_id=30005]
-text = "Events"
+[node name="BackButton" type="Button" parent="MainLayout/TitleBar/TitleContent"]
+layout_mode = 2
+text = "Main Menu"
 
-[node name="EventList" type="ItemList" parent="EventListPanel" unique_id=30006]
-custom_minimum_size = Vector2(200, 0)
-expand_icon_cell_text = false
-fixed_column_width = 1
+[node name="MainSplit" type="HSplitContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EventListPanel" type="VBoxContainer" parent="MainLayout/MainSplit"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="EventListLabel" type="Label" parent="MainLayout/MainSplit/EventListPanel"]
+layout_mode = 2
+text = "EVENTS"
+
+[node name="FilterRow" type="HBoxContainer" parent="MainLayout/MainSplit/EventListPanel"]
+layout_mode = 2
+
+[node name="LocationFilter" type="OptionButton" parent="MainLayout/MainSplit/EventListPanel/FilterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CharacterFilter" type="OptionButton" parent="MainLayout/MainSplit/EventListPanel/FilterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SearchFilter" type="LineEdit" parent="MainLayout/MainSplit/EventListPanel"]
+layout_mode = 2
+placeholder_text = "Search events or dialogue"
+
+[node name="SortRow" type="HBoxContainer" parent="MainLayout/MainSplit/EventListPanel"]
+layout_mode = 2
+
+[node name="SortLabel" type="Label" parent="MainLayout/MainSplit/EventListPanel/SortRow"]
+layout_mode = 2
+text = "Sort:"
+
+[node name="SortByCombo" type="OptionButton" parent="MainLayout/MainSplit/EventListPanel/SortRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EventList" type="ItemList" parent="MainLayout/MainSplit/EventListPanel"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
 select_mode = 0
 
-[node name="EventButtons" type="HBoxContainer" parent="EventListPanel" unique_id=30007]
-size_flags_horizontal = 1
+[node name="EventButtons" type="HBoxContainer" parent="MainLayout/MainSplit/EventListPanel"]
+layout_mode = 2
 
-[node name="NewEventButton" type="Button" parent="EventButtons" unique_id=30008]
-text = "New Event"
+[node name="NewEventButton" type="Button" parent="MainLayout/MainSplit/EventListPanel/EventButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "New"
 
-[node name="DeleteEventButton" type="Button" parent="EventButtons" unique_id=30009]
+[node name="DeleteEventButton" type="Button" parent="MainLayout/MainSplit/EventListPanel/EventButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Delete"
 
-[node name="EditorPanel" type="VBoxContainer" parent="MainSplit" unique_id=30010]
-size_flags_horizontal = 4
+[node name="EditorPanel" type="VBoxContainer" parent="MainLayout/MainSplit"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="EditorScroll" type="ScrollContainer" parent="EditorPanel" unique_id=30011]
+[node name="BuilderHelpLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Select an event or create one. Set gates above; edit lines in Entries, inspect cross-plot links in Story Map, and order events in Event Priority. Apply entries before switching."
+autowrap_mode = 3
 
-[node name="EditorForm" type="VBoxContainer" parent="EditorScroll" unique_id=30012]
+[node name="EventSettings" type="PanelContainer" parent="MainLayout/MainSplit/EditorPanel"]
+layout_mode = 2
 
-[node name="EventNameLabel" type="Label" parent="EditorForm" unique_id=30013]
-text = "Event Name:"
+[node name="SettingsRows" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings"]
+layout_mode = 2
 
-[node name="EventNameEdit" type="LineEdit" parent="EditorForm" unique_id=30014]
+[node name="LocationRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
+layout_mode = 2
 
-[node name="PrereqsLabel" type="Label" parent="EditorForm" unique_id=30015]
-text = "Prerequisites (comma-separated event names):"
+[node name="LocationLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/LocationRow"]
+layout_mode = 2
+text = "Location"
 
-[node name="PrereqsEdit" type="LineEdit" parent="EditorForm" unique_id=30016]
+[node name="LocationCombo" type="OptionButton" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/LocationRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
 
-[node name="EntriesLabel" type="Label" parent="EditorForm" unique_id=30017]
-text = "Dialog Entries:"
+[node name="EventNameLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/LocationRow"]
+layout_mode = 2
+text = "ID"
 
-[node name="EntriesList" type="ItemList" parent="EditorForm" unique_id=30018]
-custom_minimum_size = Vector2(0, 200)
-expand_icon_cell_text = false
-fixed_column_width = 1
+[node name="EventNameEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/LocationRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "event_id"
+
+[node name="PrereqsRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
+layout_mode = 2
+
+[node name="PrereqsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/PrereqsRow"]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Requires events"
+
+[node name="PrereqsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/PrereqsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "adminbldg.intro, other_event"
+
+[node name="RequiredFlagsRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
+layout_mode = 2
+
+[node name="RequiredFlagsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/RequiredFlagsRow"]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Requires flags"
+
+[node name="RequiredFlagsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/RequiredFlagsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "all_required_flags"
+
+[node name="UnlockFlagsRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
+layout_mode = 2
+
+[node name="UnlockFlagsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/UnlockFlagsRow"]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Sets on completion"
+
+[node name="UnlockFlagsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/UnlockFlagsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "flags_to_unlock"
+
+[node name="SaveRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/SaveRow"]
+layout_mode = 2
+text = "Save Event"
+
+[node name="StatusLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/SaveRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ready"
+autowrap_mode = 3
+
+[node name="WorkspaceTabs" type="TabContainer" parent="MainLayout/MainSplit/EditorPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Entries" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+tab_title = "Entries"
+
+[node name="EntrySplit" type="HSplitContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EntriesPanel" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+
+[node name="EntriesLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel"]
+layout_mode = 2
+text = "DIALOGUE ENTRIES"
+
+[node name="EntriesList" type="ItemList" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
 select_mode = 0
 
-[node name="EntryButtons" type="HBoxContainer" parent="EditorForm" unique_id=30019]
-size_flags_horizontal = 1
+[node name="EntryButtons" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel"]
+layout_mode = 2
 
-[node name="AddEntryButton" type="Button" parent="EntryButtons" unique_id=30020]
-text = "Add Entry"
+[node name="EntryOrderButtons" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel"]
+layout_mode = 2
 
-[node name="RemoveEntryButton" type="Button" parent="EntryButtons" unique_id=30021]
-text = "Remove Entry"
+[node name="MoveEntryUpButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel/EntryOrderButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move Up"
 
-[node name="EntryEditor" type="PanelContainer" parent="EditorForm" unique_id=30022]
+[node name="MoveEntryDownButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel/EntryOrderButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move Down"
 
-[node name="EntryEditorForm" type="VBoxContainer" parent="EntryEditor" unique_id=30023]
+[node name="AddEntryButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel/EntryButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add"
 
-[node name="EntryTypeLabel" type="Label" parent="EntryEditorForm" unique_id=30024]
-text = "Entry Type:"
+[node name="RemoveEntryButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel/EntryButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Remove"
 
-[node name="EntryTypeCombo" type="OptionButton" parent="EntryEditorForm" unique_id=30025]
+[node name="ApplyEntryButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel/EntryButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Apply"
 
-[node name="SpeakerLabel" type="Label" parent="EntryEditorForm" unique_id=30026]
-text = "Speaker:"
+[node name="EntryEditorScroll" type="ScrollContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="SpeakerEdit" type="LineEdit" parent="EntryEditorForm" unique_id=30027]
+[node name="EntryEditorForm" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="PositionLabel" type="Label" parent="EntryEditorForm" unique_id=30028]
-text = "Speaker Position (1=Left, 2=Right):"
+[node name="EntryTypeRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm"]
+layout_mode = 2
 
-[node name="PositionSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30029]
-min = 1.0
-max = 2.0
+[node name="EntryTypeLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/EntryTypeRow"]
+layout_mode = 2
+text = "Entry type"
+
+[node name="EntryTypeCombo" type="OptionButton" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/EntryTypeRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="SpokenFields" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeakerAndPortraitRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeakerDetails" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeakerLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails"]
+layout_mode = 2
+text = "Speaker"
+
+[node name="SpeakerEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails"]
+layout_mode = 2
+placeholder_text = "Nicoe"
+
+[node name="PositionRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails"]
+layout_mode = 2
+
+[node name="PositionLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/PositionRow"]
+layout_mode = 2
+text = "Side: 1 left / 2 right"
+
+[node name="PositionSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/PositionRow"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+min_value = 1.0
+max_value = 2.0
 step = 1.0
 value = 1.0
 
-[node name="DialogLabel" type="Label" parent="EntryEditorForm" unique_id=30030]
-text = "Dialog Text:"
+[node name="EmotionRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails"]
+layout_mode = 2
 
-[node name="DialogEdit" type="TextEdit" parent="EntryEditorForm" unique_id=30031]
-custom_minimum_size = Vector2(0, 80)
+[node name="EmotionLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/EmotionRow"]
+layout_mode = 2
+text = "Emotion"
 
-[node name="EmotionLabel" type="Label" parent="EntryEditorForm" unique_id=30032]
-text = "Emotion:"
+[node name="EmotionCombo" type="OptionButton" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/EmotionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="EmotionCombo" type="OptionButton" parent="EntryEditorForm" unique_id=30033]
+[node name="PortraitPanel" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
 
-[node name="TrustGainLabel" type="Label" parent="EntryEditorForm" unique_id=30034]
-text = "Trust Gain:"
+[node name="PortraitPreviewLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/PortraitPanel"]
+layout_mode = 2
+text = "PORTRAIT"
+horizontal_alignment = 1
 
-[node name="TrustGainSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30035]
-min = -10.0
-max = 10.0
+[node name="PortraitPreview" type="TextureRect" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/PortraitPanel"]
+custom_minimum_size = Vector2(120, 160)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialogSection" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields"]
+layout_mode = 2
+
+[node name="DialogLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/DialogSection"]
+layout_mode = 2
+text = "Spoken text"
+
+[node name="DialogEdit" type="TextEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/DialogSection"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+wrap_mode = 1
+
+[node name="LineSettings" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields"]
+layout_mode = 2
+
+[node name="TrustNextRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings"]
+layout_mode = 2
+
+[node name="TrustGainLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/TrustNextRow"]
+layout_mode = 2
+text = "Trust"
+
+[node name="TrustGainSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/TrustNextRow"]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+min_value = -10.0
+max_value = 10.0
 step = 0.5
+
+[node name="NextIndexLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/TrustNextRow"]
+layout_mode = 2
+text = "Next entry (0 = next)"
+
+[node name="NextIndexSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/TrustNextRow"]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+min_value = 0.0
+max_value = 1001.0
+step = 1.0
 value = 0.0
 
-[node name="NextIndexLabel" type="Label" parent="EntryEditorForm" unique_id=30036]
-text = "Next Entry Index (-1 = end):"
+[node name="ExtraLineRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings"]
+layout_mode = 2
 
-[node name="NextIndexSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30037]
-min = -1.0
-max = 1000.0
-step = 1.0
-value = -1.0
+[node name="GreyOutCheck" type="CheckBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/ExtraLineRow"]
+layout_mode = 2
+text = "Dim both"
 
-[node name="GreyOutCheck" type="CheckBox" parent="EntryEditorForm" unique_id=30038]
-text = "Grey out both characters (no active speaker)"
+[node name="AudioLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/ExtraLineRow"]
+layout_mode = 2
+text = "Audio"
 
-[node name="AudioLabel" type="Label" parent="EntryEditorForm" unique_id=30039]
-text = "Audio File Path (optional):"
+[node name="AudioEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/ExtraLineRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "optional res:// path"
 
-[node name="AudioEdit" type="LineEdit" parent="EntryEditorForm" unique_id=30040]
+[node name="ChoiceFields" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm"]
+layout_mode = 2
+size_flags_horizontal = 3
+visible = false
 
-[node name="Option1Label" type="Label" parent="EntryEditorForm" unique_id=30041]
-text = "Option 1 Text:"
+[node name="OptionsRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields"]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Option1Edit" type="LineEdit" parent="EntryEditorForm" unique_id=30042]
+[node name="Option1Panel" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Option1GainLabel" type="Label" parent="EntryEditorForm" unique_id=30043]
-text = "Option 1 Trust Gain:"
+[node name="Option1Label" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
+layout_mode = 2
+text = "OPTION 1"
 
-[node name="Option1GainSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30044]
-min = -10.0
-max = 10.0
+[node name="Option1Edit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
+layout_mode = 2
+placeholder_text = "Choice text"
+
+[node name="Option1Settings" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
+layout_mode = 2
+
+[node name="Option1GainLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel/Option1Settings"]
+layout_mode = 2
+text = "Trust"
+
+[node name="Option1GainSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel/Option1Settings"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+min_value = -10.0
+max_value = 10.0
 step = 0.5
+
+[node name="Option1NextLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel/Option1Settings"]
+layout_mode = 2
+text = "Target (0 = end)"
+
+[node name="Option1NextSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel/Option1Settings"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+min_value = 0.0
+max_value = 1001.0
+step = 1.0
 value = 0.0
 
-[node name="Option1NextLabel" type="Label" parent="EntryEditorForm" unique_id=30045]
-text = "Option 1 Next Index:"
+[node name="Option1FlagsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
+layout_mode = 2
+text = "Flags to set"
 
-[node name="Option1NextSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30046]
-min = -1.0
-max = 1000.0
-step = 1.0
-value = -1.0
+[node name="Option1FlagsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
+layout_mode = 2
+placeholder_text = "comma-separated"
 
-[node name="Option2Label" type="Label" parent="EntryEditorForm" unique_id=30047]
-text = "Option 2 Text:"
+[node name="Option2Panel" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Option2Edit" type="LineEdit" parent="EntryEditorForm" unique_id=30048]
+[node name="Option2Label" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
+layout_mode = 2
+text = "OPTION 2"
 
-[node name="Option2GainLabel" type="Label" parent="EntryEditorForm" unique_id=30049]
-text = "Option 2 Trust Gain:"
+[node name="Option2Edit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
+layout_mode = 2
+placeholder_text = "Choice text"
 
-[node name="Option2GainSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30050]
-min = -10.0
-max = 10.0
+[node name="Option2Settings" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
+layout_mode = 2
+
+[node name="Option2GainLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel/Option2Settings"]
+layout_mode = 2
+text = "Trust"
+
+[node name="Option2GainSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel/Option2Settings"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+min_value = -10.0
+max_value = 10.0
 step = 0.5
+
+[node name="Option2NextLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel/Option2Settings"]
+layout_mode = 2
+text = "Target (0 = end)"
+
+[node name="Option2NextSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel/Option2Settings"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+min_value = 0.0
+max_value = 1001.0
+step = 1.0
 value = 0.0
 
-[node name="Option2NextLabel" type="Label" parent="EntryEditorForm" unique_id=30051]
-text = "Option 2 Next Index:"
+[node name="Option2FlagsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
+layout_mode = 2
+text = "Flags to set"
 
-[node name="Option2NextSpin" type="SpinBox" parent="EntryEditorForm" unique_id=30052]
-min = -1.0
-max = 1000.0
-step = 1.0
-value = -1.0
+[node name="Option2FlagsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
+layout_mode = 2
+placeholder_text = "comma-separated"
 
-[node name="SaveButton" type="Button" parent="EditorForm" unique_id=30053]
-text = "Save Event to .tres"
+[node name="FlowMap" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+tab_title = "Entry Flow"
 
-[node name="StatusLabel" type="Label" parent="EditorForm" unique_id=30054]
-text = "Ready"
+[node name="FlowTreeLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/FlowMap"]
+layout_mode = 2
+text = "Event gates, dialogue branches, targets, and flag outcomes"
+
+[node name="FlowTree" type="Tree" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/FlowMap"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 1
+hide_root = false
+
+[node name="StoryMapPage" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+tab_title = "Story Map"
+
+[node name="StoryMapToolbar" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryMapPage"]
+layout_mode = 2
+
+[node name="StoryMapHelpLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryMapPage/StoryMapToolbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Click nodes to edit; drag to arrange. Edit links through event prerequisites or flags."
+
+[node name="SaveGraphLayoutButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryMapPage/StoryMapToolbar"]
+layout_mode = 2
+text = "Save Layout"
+
+[node name="StoryMap" type="GraphEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryMapPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+show_grid = true
+show_zoom_buttons = true
+show_zoom_label = true
+
+[node name="PriorityPage" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+tab_title = "Event Priority"
+
+[node name="PriorityHelpLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage"]
+layout_mode = 2
+text = "Top to bottom is run order. Each event appears once; unmet requirements are skipped."
+autowrap_mode = 3
+
+[node name="PriorityLocationCombo" type="OptionButton" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+
+[node name="PriorityList" type="ItemList" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage"]
+layout_mode = 2
+size_flags_vertical = 3
+select_mode = 0
+
+[node name="PriorityButtons" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage"]
+layout_mode = 2
+
+[node name="MovePriorityUpButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage/PriorityButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move Up"
+
+[node name="MovePriorityDownButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage/PriorityButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move Down"
+
+[node name="SavePriorityButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage/PriorityButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save Order"
+
+[node name="StoryDraftPage" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+tab_title = "Text Draft"
+
+[node name="DraftHelpLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryDraftPage"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Paste a draft or load a .txt file. One line per entry: Speaker | left/right | Emotion | dialogue. Choices: CHOICE | option one | option two. Converting replaces current entries; blank lines and # comments are ignored."
+autowrap_mode = 3
+
+[node name="DraftButtons" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryDraftPage"]
+layout_mode = 2
+
+[node name="LoadDraftButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryDraftPage/DraftButtons"]
+layout_mode = 2
+text = "Load .txt"
+
+[node name="ImportDraftButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryDraftPage/DraftButtons"]
+layout_mode = 2
+text = "Replace Entries from Draft"
+
+[node name="DraftStatusLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryDraftPage/DraftButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Text is not converted until you click Convert."
+
+[node name="DraftTextEdit" type="TextEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryDraftPage"]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "Nicoe | left | Happy | Welcome to campus..."
+wrap_mode = 1
+
+[node name="StoryFileDialog" type="FileDialog" parent="."]
+title = "Load Story Draft"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.txt ; Plain-text story draft")

@@ -1,6 +1,10 @@
-[gd_resource type="DialogEvent" format=3 uid="uid://ccis_alleccis_intro_001"]
+[gd_resource type="Resource" script_class="DialogEvent" load_steps=4 format=3]
 
-[sub_resource type="DialogEntry" id="1"]
+[ext_resource type="Script" path="res://UI/DialogEvent.gd" id="1_dialog_event"]
+[ext_resource type="Script" path="res://UI/DialogEntry.gd" id="2_dialog_entry"]
+
+[sub_resource type="Resource" id="1"]
+script = ExtResource("2_dialog_entry")
 speaker = "Alleccis"
 in_position = 1
 dialog = "Welcome to the CCIS plotline! This is a placeholder for Alleccis's story."
@@ -10,6 +14,8 @@ next_index = -1
 grey_out_both = false
 
 [resource]
+script = ExtResource("1_dialog_event")
 event_name = "alleccis_intro"
 prerequisites = ["adminbldg.intro"]
+required_flags = Array[String](["route_alleccis_unlocked"])
 entries = [SubResource("1")]

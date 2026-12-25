@@ -3,6 +3,7 @@ class_name Map
 
 # Preload class_name scripts so their types are registered (map is the main scene).
 var _character_script = preload("res://Characters/character.gd")
+const CHARACTER_DIARY_SCENE = preload("res://UI/CharacterDiary.tscn")
 
 # Location configs: button node name -> location script and its route character.
 var location_configs: Dictionary = {
@@ -95,16 +96,31 @@ func _ready():
 	]
 	for char_data in character_paths:
 		var name: String = char_data["name"]
+		var character_resource = load(char_data["path"])
+		if not character_resource is Character:
+			push_error("Map: failed to load character resource at %s" % [char_data["path"]])
+			continue
 		if not GameData.characters.has(name):
-			var character_resource = load(char_data["path"])
-			if character_resource is Character:
-				var character = character_resource.duplicate()
-				character.name = name
-				GameData.characters[name] = character
-			else:
-				push_error("Map: failed to load character resource at %s" % [char_data["path"]])
+			var character = character_resource.duplicate()
+			character.name = name
+			GameData.characters[name] = character
+		else:
+			# Profile details belong to the character resource, not save data.
+			var character: Character = GameData.characters[name]
+			character.birthday = character_resource.birthday
+			character.course = character_resource.course
+			character.description = character_resource.description
+			character.likes = character_resource.likes.duplicate()
+			character.dislikes = character_resource.dislikes.duplicate()
 
 	_restore_unlocked_routes()
+
+	var diary_button := Button.new()
+	diary_button.name = "DiaryButton"
+	diary_button.text = "Character Diary"
+	diary_button.position = Vector2(140, 1)
+	diary_button.custom_minimum_size = Vector2(150, 40)
+	add_child(diary_button)
 
 	# Wire up every Button child of the Map.
 	for child in get_children():
@@ -114,6 +130,10 @@ func _ready():
 	_refresh_buttons()
 
 func _setup_button(button: Button):
+	if button.name == "DiaryButton":
+		button.pressed.connect(_open_character_diary)
+		return
+
 	# The Main Menu button always takes the player back to the title screen.
 	if button.name == "MainMenuButton":
 		button.pressed.connect(func(): _go_to_main_menu())
@@ -212,6 +232,9 @@ func _enter_location(location, loc_name: String):
 	GameData.current_location = location
 	GameData.current_location_name = loc_name
 	Transition.call_deferred("go_to", "res://UI/dialog.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
+
+func _open_character_diary():
+	add_child(CHARACTER_DIARY_SCENE.instantiate())
 
 # Returns to the main menu. Progress in GameData (trust, completed events) is
 # preserved so the player can continue later.

@@ -16,6 +16,7 @@ signal location_finished  # Emitted when a location visit ends; the player retur
 @onready var background = $Background
 @onready var option_button_1 = $OptionButton1
 @onready var option_button_2 = $OptionButton2
+@onready var choice_prompt = $ChoicePrompt
 
 # Dialog state
 var location: dialogs  # The location script (e.g. adminbldg) providing events.
@@ -116,6 +117,10 @@ func _show_entry():
 
 	name_label.text = speaker
 	dialog_label.text = text
+	dialog_label.offset_bottom = 594.0
+	choice_prompt.hide()
+	option_button_1.hide()
+	option_button_2.hide()
 	_last_speaker = speaker
 	_apply_trust_gain(speaker, trust_gain)
 	_set_speaker_portrait(speaker, emotion, in_position)
@@ -160,8 +165,8 @@ func _input(event: InputEvent):
 # Shows the two option buttons for an options entry.
 # DialogEntry option branch fields: option1_text, option1_gain, option1_next, option2_text, option2_gain, option2_next
 func _show_options(entry: DialogEntry):
-	name_label.text = ""
-	dialog_label.text = ""
+	dialog_label.offset_bottom = 468.0
+	choice_prompt.show()
 	waiting_for_input = false
 
 	var opt1_text: String = entry.option1_text if entry.option1_text != "" else "Option 1"
@@ -191,6 +196,7 @@ func _show_options(entry: DialogEntry):
 func _on_option_picked(trust_gain: float, next_index: int, flags_to_set: Array):
 	option_button_1.hide()
 	option_button_2.hide()
+	choice_prompt.hide()
 	waiting_for_input = false
 	_apply_trust_gain(_last_speaker, trust_gain)
 	GameData.set_flags(flags_to_set)
@@ -268,6 +274,7 @@ func _show():
 	speaker2.hide()
 	option_button_1.hide()
 	option_button_2.hide()
+	choice_prompt.hide()
 
 func _hide():
 	visible = false
@@ -277,6 +284,7 @@ func _hide():
 	speaker2.hide()
 	option_button_1.hide()
 	option_button_2.hide()
+	choice_prompt.hide()
 	_slot_speakers = {1: "", 2: ""}
 	_slot_emotions = {1: "Neutral", 2: "Neutral"}
 

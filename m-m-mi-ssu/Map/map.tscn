@@ -107,24 +107,24 @@ text = "COM"
 
 [node name="CHSButton" type="Button" parent="." unique_id=342547844]
 layout_mode = 0
-offset_left = 930.0
+offset_left = 919.0
 offset_top = 93.0
-offset_right = 1028.0
+offset_right = 1017.0
 offset_bottom = 153.0
 text = "CHS"
 
 [node name="CODButton" type="Button" parent="." unique_id=30070]
 layout_mode = 0
-offset_left = 825.0
+offset_left = 811.0
 offset_top = 93.0
-offset_right = 923.0
+offset_right = 909.0
 offset_bottom = 153.0
 text = "COD"
 
 [node name="MainMenuButton" type="Button" parent="." unique_id=1286608618]
 layout_mode = 0
-offset_left = 1020.0
-offset_top = 10.0
-offset_right = 1144.0
-offset_bottom = 50.0
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 130.0
+offset_bottom = 41.0
 text = "Main Menu"

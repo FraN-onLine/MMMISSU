@@ -15,6 +15,16 @@ class_name Character
 
 @export var college: String = ""
 
+@export var birthday: String = ""
+
+@export var course: String = ""
+
+@export_multiline var description: String = ""
+
+@export var likes: Array[String] = []
+
+@export var dislikes: Array[String] = []
+
 @export var neutral_portrait: Texture2D
 @export var happy_portrait: Texture2D
 @export var sad_portrait: Texture2D

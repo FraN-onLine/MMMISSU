@@ -1,21 +1,40 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://UI/CharacterDiary.gd" id="1_diary"]
+[ext_resource type="Texture2D" path="res://Assets/UI/diary_emblem.svg" id="2_emblem"]
+[ext_resource type="Texture2D" path="res://Assets/UI/unknown_student.svg" id="3_unknown"]
 
-[sub_resource type="StyleBoxFlat" id="DiaryPanelStyle"]
-bg_color = Color(0.16, 0.1, 0.07, 0.98)
+[sub_resource type="StyleBoxFlat" id="BookCover"]
+bg_color = Color(0.29, 0.19, 0.12, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.16, 0.1, 0.07, 1)
+
+[sub_resource type="StyleBoxFlat" id="LeftPaper"]
+bg_color = Color(0.84, 0.72, 0.5, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.57, 0.41, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="RightPaper"]
+bg_color = Color(0.92, 0.84, 0.65, 1)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.57, 0.41, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="PortraitFrame"]
+bg_color = Color(0.78, 0.66, 0.45, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.82, 0.67, 0.42, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.55)
-shadow_size = 14
-shadow_offset = Vector2(0, 5)
+border_color = Color(0.49, 0.33, 0.2, 1)
 
 [node name="CharacterDiary" type="CanvasLayer"]
 layer = 10
@@ -28,7 +47,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
-color = Color(0.04, 0.025, 0.035, 0.78)
+color = Color(0.03, 0.07, 0.04, 0.8)
 
 [node name="Window" type="PanelContainer" parent="."]
 anchors_preset = 8
@@ -36,56 +55,165 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -450.0
-offset_top = -305.0
-offset_right = 450.0
-offset_bottom = 305.0
+offset_left = -540.0
+offset_top = -310.0
+offset_right = 540.0
+offset_bottom = 310.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("DiaryPanelStyle")
+theme_override_styles/panel = SubResource("BookCover")
 
-[node name="Margin" type="MarginContainer" parent="Window"]
+[node name="BookMargin" type="MarginContainer" parent="Window"]
 layout_mode = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
 
-[node name="Content" type="VBoxContainer" parent="Window/Margin"]
+[node name="Content" type="VBoxContainer" parent="Window/BookMargin"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="Header" type="HBoxContainer" parent="Window/Margin/Content"]
+[node name="Header" type="HBoxContainer" parent="Window/BookMargin/Content"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 48)
-theme_override_constants/separation = 12
+custom_minimum_size = Vector2(0, 42)
+theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Window/Margin/Content/Header"]
+[node name="Emblem" type="TextureRect" parent="Window/BookMargin/Content/Header"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+expand_mode = 1
+texture = ExtResource("2_emblem")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Title" type="Label" parent="Window/BookMargin/Content/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.94, 0.82, 0.58, 1)
-theme_override_font_sizes/font_size = 27
-text = "Campus Almanac"
+theme_override_colors/font_color = Color(0.97, 0.88, 0.66, 1)
+theme_override_font_sizes/font_size = 24
+text = "CAMPUS FIELD GUIDE"
 vertical_alignment = 1
 
-[node name="CloseButton" type="Button" parent="Window/Margin/Content/Header"]
+[node name="CloseButton" type="Button" parent="Window/BookMargin/Content/Header"]
 layout_mode = 2
-custom_minimum_size = Vector2(48, 40)
-theme_override_colors/font_color = Color(0.98, 0.92, 0.8, 1)
-theme_override_font_sizes/font_size = 20
-text = "X"
+custom_minimum_size = Vector2(54, 38)
+theme_override_colors/font_color = Color(0.97, 0.88, 0.66, 1)
+theme_override_font_sizes/font_size = 15
+text = "CLOSE"
 
-[node name="Divider" type="HSeparator" parent="Window/Margin/Content"]
-layout_mode = 2
-
-[node name="Scroll" type="ScrollContainer" parent="Window/Margin/Content"]
+[node name="Body" type="HBoxContainer" parent="Window/BookMargin/Content"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-custom_minimum_size = Vector2(0, 490)
-horizontal_scroll_mode = 0
+custom_minimum_size = Vector2(0, 520)
+theme_override_constants/separation = 0
 
-[node name="Cards" type="VBoxContainer" parent="Window/Margin/Content/Scroll"]
+[node name="EntryPage" type="PanelContainer" parent="Window/BookMargin/Content/Body"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("LeftPaper")
+
+[node name="PageMargin" type="MarginContainer" parent="Window/BookMargin/Content/Body/EntryPage"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="PageContent" type="VBoxContainer" parent="Window/BookMargin/Content/Body/EntryPage/PageMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PageHeading" type="Label" parent="Window/BookMargin/Content/Body/EntryPage/PageMargin/PageContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.23, 0.14, 1)
+theme_override_font_sizes/font_size = 17
+text = "STUDENT INDEX"
+horizontal_alignment = 1
+
+[node name="Rule" type="HSeparator" parent="Window/BookMargin/Content/Body/EntryPage/PageMargin/PageContent"]
+layout_mode = 2
+
+[node name="Entries" type="VBoxContainer" parent="Window/BookMargin/Content/Body/EntryPage/PageMargin/PageContent"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Spine" type="ColorRect" parent="Window/BookMargin/Content/Body"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+color = Color(0.43, 0.29, 0.18, 1)
+mouse_filter = 2
+
+[node name="ProfilePage" type="PanelContainer" parent="Window/BookMargin/Content/Body"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RightPaper")
+
+[node name="PageMargin" type="MarginContainer" parent="Window/BookMargin/Content/Body/ProfilePage"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 14
+
+[node name="PageContent" type="VBoxContainer" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ProfileHeader" type="HBoxContainer" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent"]
+layout_mode = 2
 theme_override_constants/separation = 12
+
+[node name="ProfileName" type="Label" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent/ProfileHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.27, 0.18, 0.12, 1)
+theme_override_font_sizes/font_size = 25
+text = "Choose a student"
+vertical_alignment = 1
+
+[node name="ProfileStatus" type="Label" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent/ProfileHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.35, 0.22, 1)
+theme_override_font_sizes/font_size = 13
+text = "FIELD NOTES"
+vertical_alignment = 1
+
+[node name="Rule" type="HSeparator" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent"]
+layout_mode = 2
+
+[node name="ProfileBody" type="HBoxContainer" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="PortraitFrame" type="PanelContainer" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent/ProfileBody"]
+custom_minimum_size = Vector2(188, 236)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PortraitFrame")
+
+[node name="Portrait" type="TextureRect" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent/ProfileBody/PortraitFrame"]
+layout_mode = 2
+expand_mode = 1
+texture = ExtResource("3_unknown")
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Facts" type="Label" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent/ProfileBody"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.29, 0.21, 0.14, 1)
+theme_override_font_sizes/font_size = 16
+text = "Select a numbered entry on the left page."
+autowrap_mode = 3
+vertical_alignment = 0
+
+[node name="ProfileHint" type="Label" parent="Window/BookMargin/Content/Body/ProfilePage/PageMargin/PageContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.35, 0.22, 1)
+theme_override_font_sizes/font_size = 14
+text = "Meet students around campus to fill the book."
+autowrap_mode = 3

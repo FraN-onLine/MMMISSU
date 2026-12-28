@@ -4,6 +4,7 @@ class_name Map
 # Preload class_name scripts so their types are registered (map is the main scene).
 var _character_script = preload("res://Characters/character.gd")
 const CHARACTER_DIARY_SCENE = preload("res://UI/CharacterDiary.tscn")
+const MAP_CURSOR_TEXTURE: Texture2D = preload("res://Assets/UI/map_cursor.svg")
 
 # Location configs: button node name -> location script and its route character.
 var location_configs: Dictionary = {
@@ -82,6 +83,8 @@ var location_configs: Dictionary = {
 }
 
 func _ready():
+	Input.set_custom_mouse_cursor(MAP_CURSOR_TEXTURE, Input.CURSOR_ARROW, Vector2(5, 3))
+
 	# Keep character state (trust/has_met) across map <-> dialog scene changes.
 	# Load Character resources from disk so portraits are properly assigned.
 	var character_paths = [
@@ -146,6 +149,12 @@ func _setup_button(button: Button):
 		_button_set_available(button, false, null, "")
 		return
 
+	var display_name: String = button.text.strip_edges()
+	button.set_meta("display_name", display_name)
+	button.text = ""
+	button.flat = true
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
 	# Instance the location script (extends dialogs -> RefCounted).
 	var location_script = load(config["script_path"])
 	if location_script == null:
@@ -162,30 +171,14 @@ func _setup_button(button: Button):
 
 func _button_set_available(button: Button, available: bool, location = null, loc_name: String = "", character_name: String = "", unlock_flag: String = ""):
 	button.disabled = not available
-	button.tooltip_text = ""
-	if available and location != null:
-		button.tooltip_text = "Available event: %s" % str(location.get_next_runnable_event())
-	elif loc_name != "":
-		button.tooltip_text = "No accessible event available yet."
+	button.tooltip_text = str(button.get_meta("display_name", button.text))
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if available else Control.CURSOR_ARROW
 
-	# Toggle/refresh the glow ColorRect child.
-	var glow = button.get_node_or_null("Glow")
-	if glow == null:
-		glow = ColorRect.new()
-		glow.name = "Glow"
-		glow.z_index = -1
-		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		button.add_child(glow)
-
-	if available:
-		glow.size = button.size + Vector2(24, 24)
-		glow.position = Vector2(-12, -12)
-		glow.color = Color(1.0, 0.85, 0.2, 0.7)  # yellow glow
-		glow.visible = true
-		button.modulate = Color(1, 1, 1, 1)
-	else:
-		glow.visible = false
-		button.modulate = Color(0.45, 0.45, 0.45, 1)
+	var locked_art: TextureRect = button.get_node_or_null("BuildingLocked")
+	var available_art: TextureRect = button.get_node_or_null("BuildingAvailable")
+	if locked_art != null and available_art != null:
+		locked_art.visible = not available
+		available_art.visible = available
 
 	# Stash location data on the button for refresh.
 	button.set_meta("location", location)
@@ -196,8 +189,8 @@ func _button_set_available(button: Button, available: bool, location = null, loc
 func _refresh_buttons():
 	for child in get_children():
 		if child is Button:
-			if child.name == "MainMenuButton":
-				# Not a location button: keep it enabled at all times.
+			if child.name in ["MainMenuButton", "DiaryButton"]:
+				# Navigation controls are not gated by location availability.
 				continue
 			var location = child.get_meta("location") if child.has_meta("location") else null
 			var loc_name: String = child.get_meta("loc_name") if child.has_meta("loc_name") else ""
@@ -219,14 +212,19 @@ func _restore_unlocked_routes() -> void:
 		var character: Character = GameData.characters.get(character_name, null)
 		if character != null and character.plotline_unlocked:
 			intro_finished = true
-	if not intro_finished:
-		return
-	GameData.set_flag("intro_complete")
-	for character_name in ["Nicoe", "Casey", "Alleccis"]:
-		GameData.set_flag("route_%s_unlocked" % character_name.to_snake_case())
+	if intro_finished:
+		GameData.set_flag("intro_complete")
+		for character_name in ["Nicoe", "Casey", "Alleccis"]:
+			GameData.set_flag("route_%s_unlocked" % character_name.to_snake_case())
+
+	for character_name in ["Nicoe", "Casey", "Alleccis", "Cafsidee", "Vethany", "Bea", "Melchsidek", "Cody"]:
 		var character: Character = GameData.characters.get(character_name, null)
-		if character != null:
+		if character == null:
+			continue
+		var route_flag := "route_%s_unlocked" % character_name.to_snake_case()
+		if character.plotline_unlocked or GameData.has_flag(route_flag):
 			character.plotline_unlocked = true
+			GameData.set_flag(route_flag)
 
 func _enter_location(location, loc_name: String):
 	GameData.current_location = location

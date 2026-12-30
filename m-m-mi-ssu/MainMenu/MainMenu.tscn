@@ -1,149 +1,315 @@
 [gd_scene format=3 uid="uid://bbav3lev3nbuu"]
 
-[ext_resource type="Script" uid="uid://mainmenu00000002" path="res://MainMenu/MainMenu.gd" id="1_mainmenu_scr"]
+[ext_resource type="Script" path="res://MainMenu/MainMenu.gd" id="1_mainmenu_scr"]
+[ext_resource type="Texture2D" uid="uid://eknc1gcggg7p" path="res://Assets/Locations/campus_map.svg" id="2_map"]
+[ext_resource type="Theme" path="res://UI/PixelTheme.tres" id="3_theme"]
 
-[node name="MainMenu" type="Control" unique_id=10000]
+[sub_resource type="StyleBoxFlat" id="MenuPanel"]
+bg_color = Color(0.08, 0.14, 0.1, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.76, 0.46, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="MenuButton"]
+bg_color = Color(0.16, 0.28, 0.19, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.76, 0.46, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="MenuButtonHover"]
+bg_color = Color(0.25, 0.43, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.58, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SlotPanel"]
+bg_color = Color(0.09, 0.15, 0.11, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.76, 0.46, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="MainMenu" type="Control"]
+theme = ExtResource("3_theme")
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1154.0
-offset_bottom = 647.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_mainmenu_scr")
 
-[node name="Title" type="RichTextLabel" parent="." unique_id=10001]
-offset_left = 250.0
-offset_top = 60.0
-offset_right = 904.0
-offset_bottom = 160.0
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_map")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.06, 0.04, 0.38)
+
+[node name="MenuPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -260.0
+offset_right = 250.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("MenuPanel")
+
+[node name="MenuMargin" type="MarginContainer" parent="MenuPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="MenuLayout" type="VBoxContainer" parent="MenuPanel/MenuMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="RichTextLabel" parent="MenuPanel/MenuMargin/MenuLayout"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
 bbcode_enabled = true
-text = "[center][font_size=64]Alma Miss U[/font_size][/center]"
+text = "[center][font_size=48][b]ALMA MISS U[/b][/font_size][/center]"
+fit_content = true
 
-[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=10002]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 477.0
-offset_top = 230.0
-offset_right = 677.0
-offset_bottom = 570.0
-spacing = 16.0
+[node name="Subtitle" type="Label" parent="MenuPanel/MenuMargin/MenuLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.76, 0.46, 1)
+theme_override_font_sizes/font_size = 15
+text = "A CAMPUS STORY"
+horizontal_alignment = 1
 
-[node name="NewGameButton" type="Button" parent="ButtonContainer" unique_id=10003]
+[node name="Divider" type="HSeparator" parent="MenuPanel/MenuMargin/MenuLayout"]
+layout_mode = 2
+
+[node name="ButtonContainer" type="VBoxContainer" parent="MenuPanel/MenuMargin/MenuLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="NewGameButton" type="Button" parent="MenuPanel/MenuMargin/MenuLayout/ButtonContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("MenuButton")
+theme_override_styles/hover = SubResource("MenuButtonHover")
+theme_override_styles/pressed = SubResource("MenuButtonHover")
+theme_override_font_sizes/font_size = 18
 text = "New Game"
 
-[node name="ContinueButton" type="Button" parent="ButtonContainer" unique_id=10004]
+[node name="ContinueButton" type="Button" parent="MenuPanel/MenuMargin/MenuLayout/ButtonContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("MenuButton")
+theme_override_styles/hover = SubResource("MenuButtonHover")
+theme_override_styles/pressed = SubResource("MenuButtonHover")
+theme_override_font_sizes/font_size = 18
 text = "Continue"
 
-[node name="LoadButton" type="Button" parent="ButtonContainer" unique_id=10005]
+[node name="LoadButton" type="Button" parent="MenuPanel/MenuMargin/MenuLayout/ButtonContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("MenuButton")
+theme_override_styles/hover = SubResource("MenuButtonHover")
+theme_override_styles/pressed = SubResource("MenuButtonHover")
+theme_override_font_sizes/font_size = 18
 text = "Load Game"
 
-[node name="SaveButton" type="Button" parent="ButtonContainer" unique_id=10006]
+[node name="SaveButton" type="Button" parent="MenuPanel/MenuMargin/MenuLayout/ButtonContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("MenuButton")
+theme_override_styles/hover = SubResource("MenuButtonHover")
+theme_override_styles/pressed = SubResource("MenuButtonHover")
+theme_override_font_sizes/font_size = 18
 text = "Save Game"
 
-[node name="DialogueBuilderButton" type="Button" parent="ButtonContainer"]
+[node name="DialogueBuilderButton" type="Button" parent="MenuPanel/MenuMargin/MenuLayout/ButtonContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("MenuButton")
+theme_override_styles/hover = SubResource("MenuButtonHover")
+theme_override_styles/pressed = SubResource("MenuButtonHover")
+theme_override_font_sizes/font_size = 18
 text = "Dialogue Builder"
 
-[node name="QuitButton" type="Button" parent="ButtonContainer" unique_id=10007]
+[node name="QuitButton" type="Button" parent="MenuPanel/MenuMargin/MenuLayout/ButtonContainer"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("MenuButton")
+theme_override_styles/hover = SubResource("MenuButtonHover")
+theme_override_styles/pressed = SubResource("MenuButtonHover")
+theme_override_font_sizes/font_size = 18
 text = "Quit"
 
-[node name="SaveLoadPanel" type="PanelContainer" parent="." unique_id=10008]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 227.0
-offset_top = 120.0
-offset_right = 927.0
-offset_bottom = 490.0
+[node name="SaveLoadPanel" type="PanelContainer" parent="."]
 visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -230.0
+offset_right = 350.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SlotPanel")
 
-[node name="TitleLabel" type="Label" parent="SaveLoadPanel" unique_id=10009]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 20.0
-offset_top = 14.0
-offset_right = 680.0
-offset_bottom = 44.0
-align = 1
+[node name="SaveLoadMargin" type="MarginContainer" parent="SaveLoadPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="SaveLoadLayout" type="VBoxContainer" parent="SaveLoadPanel/SaveLoadMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 24
 text = "Load Game"
+horizontal_alignment = 1
 
-[node name="SlotRows" type="VBoxContainer" parent="SaveLoadPanel" unique_id=10010]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 20.0
-offset_top = 52.0
-offset_right = 680.0
-offset_bottom = 248.0
-spacing = 8.0
+[node name="SlotRows" type="VBoxContainer" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
 
-[node name="Row1" type="HBoxContainer" parent="SlotRows" unique_id=10011]
+[node name="Row1" type="HBoxContainer" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows"]
+layout_mode = 2
 
-[node name="SlotLabel1" type="Label" parent="Row1" unique_id=10012]
-custom_minimum_size = Vector2(100, 0)
+[node name="SlotLabel1" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row1"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
 text = "Slot 1"
 
-[node name="InfoLabel1" type="Label" parent="Row1" unique_id=10013]
-custom_minimum_size = Vector2(400, 0)
-align = 1
-clip_text = true
+[node name="InfoLabel1" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row1"]
+size_flags_horizontal = 3
+layout_mode = 2
 text = "Empty"
 
-[node name="LoadButton1" type="Button" parent="Row1" unique_id=10014]
+[node name="LoadButton1" type="Button" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row1"]
+layout_mode = 2
 text = "Load"
 
-[node name="SaveButton1" type="Button" parent="Row1" unique_id=10015]
+[node name="SaveButton1" type="Button" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row1"]
+layout_mode = 2
 text = "Save"
 
-[node name="Row2" type="HBoxContainer" parent="SlotRows" unique_id=10016]
+[node name="Row2" type="HBoxContainer" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows"]
+layout_mode = 2
 
-[node name="SlotLabel2" type="Label" parent="Row2" unique_id=10017]
-custom_minimum_size = Vector2(100, 0)
+[node name="SlotLabel2" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row2"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
 text = "Slot 2"
 
-[node name="InfoLabel2" type="Label" parent="Row2" unique_id=10018]
-custom_minimum_size = Vector2(400, 0)
-align = 1
-clip_text = true
+[node name="InfoLabel2" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row2"]
+size_flags_horizontal = 3
+layout_mode = 2
 text = "Empty"
 
-[node name="LoadButton2" type="Button" parent="Row2" unique_id=10019]
+[node name="LoadButton2" type="Button" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row2"]
+layout_mode = 2
 text = "Load"
 
-[node name="SaveButton2" type="Button" parent="Row2" unique_id=10020]
+[node name="SaveButton2" type="Button" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row2"]
+layout_mode = 2
 text = "Save"
 
-[node name="Row3" type="HBoxContainer" parent="SlotRows" unique_id=10021]
+[node name="Row3" type="HBoxContainer" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows"]
+layout_mode = 2
 
-[node name="SlotLabel3" type="Label" parent="Row3" unique_id=10022]
-custom_minimum_size = Vector2(100, 0)
+[node name="SlotLabel3" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row3"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
 text = "Slot 3"
 
-[node name="InfoLabel3" type="Label" parent="Row3" unique_id=10023]
-custom_minimum_size = Vector2(400, 0)
-align = 1
-clip_text = true
+[node name="InfoLabel3" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row3"]
+size_flags_horizontal = 3
+layout_mode = 2
 text = "Empty"
 
-[node name="LoadButton3" type="Button" parent="Row3" unique_id=10024]
+[node name="LoadButton3" type="Button" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row3"]
+layout_mode = 2
 text = "Load"
 
-[node name="SaveButton3" type="Button" parent="Row3" unique_id=10025]
+[node name="SaveButton3" type="Button" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row3"]
+layout_mode = 2
 text = "Save"
 
-[node name="Row4" type="HBoxContainer" parent="SlotRows"]
+[node name="Row4" type="HBoxContainer" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows"]
+layout_mode = 2
 
-[node name="SlotLabel4" type="Label" parent="Row4"]
-custom_minimum_size = Vector2(100, 0)
+[node name="SlotLabel4" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row4"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
 text = "Autosave"
 
-[node name="InfoLabel4" type="Label" parent="Row4"]
-custom_minimum_size = Vector2(400, 0)
+[node name="InfoLabel4" type="Label" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row4"]
+size_flags_horizontal = 3
+layout_mode = 2
 text = "Empty"
 
-[node name="LoadButton4" type="Button" parent="Row4"]
+[node name="LoadButton4" type="Button" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows/Row4"]
+layout_mode = 2
 text = "Load"
 
-[node name="BackButton" type="Button" parent="SaveLoadPanel" unique_id=10026]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 294.0
-offset_top = 276.0
-offset_right = 406.0
-offset_bottom = 316.0
+[node name="BackButton" type="Button" parent="SaveLoadPanel/SaveLoadMargin/SaveLoadLayout"]
+custom_minimum_size = Vector2(120, 38)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Back"

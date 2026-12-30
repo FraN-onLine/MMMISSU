@@ -67,6 +67,7 @@ const CHARACTER_RESOURCES := {
 @onready var entry_type_combo: OptionButton = $MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/EntryTypeRow/EntryTypeCombo
 @onready var spoken_fields: VBoxContainer = $MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields
 @onready var choice_fields: VBoxContainer = $MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields
+@onready var choice_context_label: Label = $MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/ChoiceContextLabel
 @onready var speaker_edit: LineEdit = $MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/SpeakerEdit
 @onready var portrait_preview: TextureRect = $MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/PortraitPanel/PortraitPreview
 @onready var position_spin: SpinBox = $MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/PositionRow/PositionSpin
@@ -129,11 +130,10 @@ func _ready() -> void:
 	for emotion in EMOTIONS:
 		emotion_combo.add_item(emotion)
 	emotion_combo.select(0)
-	portrait_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	story_graph.add_valid_connection_type(0, 0)
 	story_graph.connection_request.connect(_on_story_connection_requested)
 	story_graph.disconnection_request.connect(_on_story_disconnection_requested)
+	status_label.text = "Ready. Select an event on the left or create a new scene."
 
 	new_event_btn.pressed.connect(_on_new_event)
 	delete_event_btn.pressed.connect(_on_delete_event)
@@ -412,16 +412,12 @@ func _refresh_story_graph() -> void:
 			var graph_node := GraphNode.new()
 			graph_node.name = "%s__%s" % [location_name, event_name]
 			graph_node.title = "%s  /  %s" % [str(LOCATION_LABELS.get(location_name, location_name)), event_name]
-			graph_node.show_close = false
-			graph_node.custom_minimum_size = Vector2(250, 96)
-			graph_node.size = Vector2(270, 118)
 			var default_position := Vector2(340 + location_index * 300, 75 + priority_index * 185)
 			var saved_position: Variant = saved_positions.get(event_key, default_position)
 			graph_node.position_offset = saved_position if saved_position is Vector2 else default_position
 			graph_node.set_meta("event_key", event_key)
 			var details := Label.new()
 			details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			details.custom_minimum_size = Vector2(230, 0)
 			details.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var required_events := _format_values(event.prerequisites)
 			var required_flags := _format_values(event.required_flags)
@@ -442,10 +438,8 @@ func _refresh_story_graph() -> void:
 	var starting_node := GraphNode.new()
 	starting_node.name = "StoryStart"
 	starting_node.title = "Story Start"
-	starting_node.show_close = false
 	var saved_start_position: Variant = saved_positions.get("StoryStart", Vector2(30, 20))
 	starting_node.position_offset = saved_start_position if saved_start_position is Vector2 else Vector2(30, 20)
-	starting_node.custom_minimum_size = Vector2(190, 68)
 	var start_label := Label.new()
 	start_label.text = "No event prerequisites"
 	start_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -523,10 +517,10 @@ func _on_story_node_gui_input(event: InputEvent, event_key: String) -> void:
 			return
 
 func _on_story_connection_requested(_from_node: StringName, _from_port: int, _to_node: StringName, _to_port: int) -> void:
-	status_label.text = "Edit event prerequisites or flags above, then save; Story Map links are derived from those gates."
+	status_label.text = "Story Map links are calculated from event prerequisites and flags. Edit those fields above, then save the event."
 
 func _on_story_disconnection_requested(_from_node: StringName, _from_port: int, _to_node: StringName, _to_port: int) -> void:
-	status_label.text = "To remove a link, edit the target event's prerequisites or flags above, then save."
+	status_label.text = "To remove a link, edit the target event's prerequisites or flags above, then save the event."
 
 func _event_provided_flags(event: DialogEvent) -> Array[String]:
 	var provided: Array[String] = []
@@ -724,22 +718,27 @@ func _legacy_event_exists(location_name: String, event_name: String) -> bool:
 	return event_name in location.event_priority and location.get_event(event_name) != null
 
 func _refresh_entries_list() -> void:
+	var selected_entry_index := _editing_entry_index
 	entries_list.clear()
 	if current_event == null:
 		_refresh_flow_tree()
 		return
-	for entry in current_event.entries:
+	for entry_index in range(current_event.entries.size()):
+		var entry = current_event.entries[entry_index]
 		if not (entry is DialogEntry):
 			entries_list.add_item("[Invalid entry]")
 			continue
 		if entry.is_option_branch:
-			entries_list.add_item("[CHOICE] %s / %s" % [entry.option1_text, entry.option2_text])
+			entries_list.add_item("%02d  [CHOICE] %s  |  %s" % [entry_index + 1, entry.option1_text, entry.option2_text])
 		else:
-			entries_list.add_item("[%s] %s: %s" % [
+			entries_list.add_item("%02d  [%s] %s: %s" % [
+				entry_index + 1,
 				entry.speaker,
 				entry.emotion,
 				entry.dialog.substr(0, mini(40, entry.dialog.length())),
 			])
+		if entry_index == selected_entry_index:
+			entries_list.select(entry_index)
 	_refresh_flow_tree()
 
 func _refresh_flow_tree() -> void:
@@ -828,6 +827,8 @@ func _on_entry_selected(index: int) -> void:
 	if not (entry is DialogEntry):
 		return
 	_editing_entry_index = index
+	entries_list.deselect_all()
+	entries_list.select(index)
 	entry_type_combo.select(1 if entry.is_option_branch else 0)
 	_update_entry_editor_visibility()
 	speaker_edit.text = entry.speaker
@@ -847,6 +848,7 @@ func _on_entry_selected(index: int) -> void:
 	option2_gain_spin.value = entry.option2_gain
 	option2_next_spin.value = entry.option2_next + 1 if entry.option2_next >= 0 else 0
 	option2_flags_edit.text = ", ".join(PackedStringArray(entry.option2_flags_to_set))
+	_refresh_choice_context(index)
 	_refresh_speaker_preview()
 
 func _clear_entry_editor() -> void:
@@ -888,6 +890,19 @@ func _update_entry_editor_visibility() -> void:
 	var is_choice := entry_type_combo.selected == 1
 	spoken_fields.visible = not is_choice
 	choice_fields.visible = is_choice
+
+func _refresh_choice_context(index: int) -> void:
+	if choice_context_label == null:
+		return
+	if index <= 0 or index >= current_event.entries.size():
+		choice_context_label.text = "This choice is the first entry. Add a dialogue line before it to show the character's question."
+		return
+	var previous_entry = current_event.entries[index - 1]
+	if previous_entry is DialogEntry and not previous_entry.is_option_branch:
+		var speaker: String = previous_entry.speaker if previous_entry.speaker.strip_edges() != "" else "Narrator"
+		choice_context_label.text = "DIALOGUE BEFORE CHOICE\n%s: %s" % [speaker, previous_entry.dialog]
+	else:
+		choice_context_label.text = "The previous entry is not a spoken dialogue line."
 
 func _on_add_entry() -> void:
 	if current_event == null:

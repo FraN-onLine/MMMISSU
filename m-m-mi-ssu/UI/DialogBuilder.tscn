@@ -1,8 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://UI/DialogBuilder.gd" id="1_builder_scr"]
+[ext_resource type="Theme" path="res://UI/PixelTheme.tres" id="2_theme"]
 
 [node name="DialogBuilder" type="Control"]
+theme = ExtResource("2_theme")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -85,12 +87,14 @@ layout_mode = 2
 [node name="NewEventButton" type="Button" parent="MainLayout/MainSplit/EventListPanel/EventButtons"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "New"
+text = "New Scene"
+tooltip_text = "Create a new event for the selected location."
 
 [node name="DeleteEventButton" type="Button" parent="MainLayout/MainSplit/EventListPanel/EventButtons"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Delete"
+text = "Delete Scene"
+tooltip_text = "Delete the selected resource event."
 
 [node name="EditorPanel" type="VBoxContainer" parent="MainLayout/MainSplit"]
 custom_minimum_size = Vector2(420, 0)
@@ -99,9 +103,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="BuilderHelpLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel"]
-custom_minimum_size = Vector2(0, 42)
+custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
-text = "Select an event or create one. Set gates above; edit lines in Entries, inspect cross-plot links in Story Map, and order events in Event Priority. Apply entries before switching."
+text = "QUICK START  1 Select or create an event  •  2 Set where it happens and who can play it  •  3 Add dialogue/choices  •  4 Apply changes  •  5 Save Event"
 autowrap_mode = 3
 
 [node name="EventSettings" type="PanelContainer" parent="MainLayout/MainSplit/EditorPanel"]
@@ -115,20 +119,22 @@ layout_mode = 2
 
 [node name="LocationLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/LocationRow"]
 layout_mode = 2
-text = "Location"
+text = "Where"
 
 [node name="LocationCombo" type="OptionButton" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/LocationRow"]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
+tooltip_text = "The map location where this scene can run."
 
 [node name="EventNameLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/LocationRow"]
 layout_mode = 2
-text = "ID"
+text = "Event ID"
 
 [node name="EventNameEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/LocationRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "event_id"
+tooltip_text = "Unique ID for this event inside the location. Use letters, numbers, underscores, or hyphens."
 
 [node name="PrereqsRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
 layout_mode = 2
@@ -136,12 +142,13 @@ layout_mode = 2
 [node name="PrereqsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/PrereqsRow"]
 custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
-text = "Requires events"
+text = "After events"
 
 [node name="PrereqsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/PrereqsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "adminbldg.intro, other_event"
+tooltip_text = "Comma-separated event IDs that must be completed first. Use location.event for a different location."
 
 [node name="RequiredFlagsRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
 layout_mode = 2
@@ -149,12 +156,13 @@ layout_mode = 2
 [node name="RequiredFlagsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/RequiredFlagsRow"]
 custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
-text = "Requires flags"
+text = "If flags are set"
 
 [node name="RequiredFlagsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/RequiredFlagsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "all_required_flags"
+tooltip_text = "Comma-separated flags that must already be set for this event to run."
 
 [node name="UnlockFlagsRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
 layout_mode = 2
@@ -162,12 +170,13 @@ layout_mode = 2
 [node name="UnlockFlagsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/UnlockFlagsRow"]
 custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
-text = "Sets on completion"
+text = "Set flags after"
 
 [node name="UnlockFlagsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows/UnlockFlagsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "flags_to_unlock"
+tooltip_text = "Comma-separated flags set after this event finishes."
 
 [node name="SaveRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/EventSettings/SettingsRows"]
 layout_mode = 2
@@ -204,13 +213,17 @@ layout_mode = 2
 
 [node name="EntriesLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel"]
 layout_mode = 2
-text = "DIALOGUE ENTRIES"
+text = "SCENE SCRIPT — TOP TO BOTTOM"
 
 [node name="EntriesList" type="ItemList" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
 select_mode = 0
+theme_override_colors/font_color = Color(0.92, 0.92, 0.92, 1)
+theme_override_colors/font_selected_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_hover_selected_color = Color(1, 0.96, 0.82, 1)
 
 [node name="EntryButtons" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel"]
 layout_mode = 2
@@ -231,17 +244,18 @@ text = "Move Down"
 [node name="AddEntryButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel/EntryButtons"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Add"
+text = "Add Line"
 
 [node name="RemoveEntryButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel/EntryButtons"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Remove"
+text = "Remove Line"
 
 [node name="ApplyEntryButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntriesPanel/EntryButtons"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Apply"
+text = "Apply Line"
+tooltip_text = "Apply the selected line's editor fields before switching entries or saving."
 
 [node name="EntryEditorScroll" type="ScrollContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit"]
 layout_mode = 2
@@ -257,11 +271,12 @@ layout_mode = 2
 
 [node name="EntryTypeLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/EntryTypeRow"]
 layout_mode = 2
-text = "Entry type"
+text = "Line kind"
 
 [node name="EntryTypeCombo" type="OptionButton" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/EntryTypeRow"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
+tooltip_text = "Spoken Line shows dialogue. Options Branch asks the player to choose."
 
 [node name="SpokenFields" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm"]
 layout_mode = 2
@@ -282,13 +297,14 @@ text = "Speaker"
 [node name="SpeakerEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails"]
 layout_mode = 2
 placeholder_text = "Nicoe"
+tooltip_text = "Speaker name. Use a character name exactly to show their portrait."
 
 [node name="PositionRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails"]
 layout_mode = 2
 
 [node name="PositionLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/PositionRow"]
 layout_mode = 2
-text = "Side: 1 left / 2 right"
+text = "Portrait side"
 
 [node name="PositionSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/PositionRow"]
 custom_minimum_size = Vector2(70, 0)
@@ -297,17 +313,19 @@ min_value = 1.0
 max_value = 2.0
 step = 1.0
 value = 1.0
+tooltip_text = "1 places the portrait on the left; 2 places it on the right."
 
 [node name="EmotionRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails"]
 layout_mode = 2
 
 [node name="EmotionLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/EmotionRow"]
 layout_mode = 2
-text = "Emotion"
+text = "Mood"
 
 [node name="EmotionCombo" type="OptionButton" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow/SpeakerDetails/EmotionRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+tooltip_text = "Portrait mood for this line."
 
 [node name="PortraitPanel" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/SpeakerAndPortraitRow"]
 custom_minimum_size = Vector2(130, 0)
@@ -330,13 +348,14 @@ layout_mode = 2
 
 [node name="DialogLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/DialogSection"]
 layout_mode = 2
-text = "Spoken text"
+text = "What they say"
 
 [node name="DialogEdit" type="TextEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/DialogSection"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 wrap_mode = 1
+tooltip_text = "The words shown in the dialogue box."
 
 [node name="LineSettings" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields"]
 layout_mode = 2
@@ -346,7 +365,7 @@ layout_mode = 2
 
 [node name="TrustGainLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/TrustNextRow"]
 layout_mode = 2
-text = "Trust"
+text = "Relationship"
 
 [node name="TrustGainSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/TrustNextRow"]
 custom_minimum_size = Vector2(85, 0)
@@ -354,10 +373,11 @@ layout_mode = 2
 min_value = -10.0
 max_value = 10.0
 step = 0.5
+tooltip_text = "Relationship change for this line."
 
 [node name="NextIndexLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/TrustNextRow"]
 layout_mode = 2
-text = "Next entry (0 = next)"
+text = "Go to line (0 = next)"
 
 [node name="NextIndexSpin" type="SpinBox" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings/TrustNextRow"]
 custom_minimum_size = Vector2(85, 0)
@@ -366,6 +386,7 @@ min_value = 0.0
 max_value = 1001.0
 step = 1.0
 value = 0.0
+tooltip_text = "One-based entry to jump to. 0 continues to the next entry."
 
 [node name="ExtraLineRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/SpokenFields/LineSettings"]
 layout_mode = 2
@@ -388,6 +409,18 @@ layout_mode = 2
 size_flags_horizontal = 3
 visible = false
 
+[node name="ChoiceContextLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.58, 1)
+text = "Dialogue before choice"
+autowrap_mode = 3
+
+[node name="ChoiceFieldsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields"]
+layout_mode = 2
+text = "PLAYER CHOICES — BOTH BUTTONS MUST HAVE TEXT"
+horizontal_alignment = 1
+
 [node name="OptionsRow" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -403,6 +436,7 @@ text = "OPTION 1"
 [node name="Option1Edit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
 layout_mode = 2
 placeholder_text = "Choice text"
+tooltip_text = "Text shown on the first choice button."
 
 [node name="Option1Settings" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
 layout_mode = 2
@@ -429,6 +463,7 @@ min_value = 0.0
 max_value = 1001.0
 step = 1.0
 value = 0.0
+tooltip_text = "One-based entry to jump to. 0 ends the event."
 
 [node name="Option1FlagsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
 layout_mode = 2
@@ -437,6 +472,7 @@ text = "Flags to set"
 [node name="Option1FlagsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option1Panel"]
 layout_mode = 2
 placeholder_text = "comma-separated"
+tooltip_text = "Comma-separated flags set when the player chooses this option."
 
 [node name="Option2Panel" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow"]
 layout_mode = 2
@@ -449,6 +485,7 @@ text = "OPTION 2"
 [node name="Option2Edit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
 layout_mode = 2
 placeholder_text = "Choice text"
+tooltip_text = "Text shown on the second choice button."
 
 [node name="Option2Settings" type="HBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
 layout_mode = 2
@@ -475,6 +512,7 @@ min_value = 0.0
 max_value = 1001.0
 step = 1.0
 value = 0.0
+tooltip_text = "One-based entry to jump to. 0 ends the event."
 
 [node name="Option2FlagsLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
 layout_mode = 2
@@ -483,6 +521,7 @@ text = "Flags to set"
 [node name="Option2FlagsEdit" type="LineEdit" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/Entries/EntrySplit/EntryEditorScroll/EntryEditorForm/ChoiceFields/OptionsRow/Option2Panel"]
 layout_mode = 2
 placeholder_text = "comma-separated"
+tooltip_text = "Comma-separated flags set when the player chooses this option."
 
 [node name="FlowMap" type="VBoxContainer" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs"]
 layout_mode = 2
@@ -492,7 +531,7 @@ tab_title = "Entry Flow"
 
 [node name="FlowTreeLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/FlowMap"]
 layout_mode = 2
-text = "Event gates, dialogue branches, targets, and flag outcomes"
+text = "Read the flow from top to bottom: event requirements, each line, branch targets, and flags."
 
 [node name="FlowTree" type="Tree" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/FlowMap"]
 custom_minimum_size = Vector2(0, 120)
@@ -514,7 +553,7 @@ layout_mode = 2
 [node name="StoryMapHelpLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryMapPage/StoryMapToolbar"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Click nodes to edit; drag to arrange. Edit links through event prerequisites or flags."
+text = "Click a scene to open it. Drag nodes to arrange the map. Links are created from event requirements and flags."
 
 [node name="SaveGraphLayoutButton" type="Button" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/StoryMapPage/StoryMapToolbar"]
 layout_mode = 2
@@ -536,7 +575,7 @@ tab_title = "Event Priority"
 
 [node name="PriorityHelpLabel" type="Label" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage"]
 layout_mode = 2
-text = "Top to bottom is run order. Each event appears once; unmet requirements are skipped."
+text = "The game tries events from top to bottom. It skips any event whose requirements are not met."
 autowrap_mode = 3
 
 [node name="PriorityLocationCombo" type="OptionButton" parent="MainLayout/MainSplit/EditorPanel/WorkspaceTabs/PriorityPage"]

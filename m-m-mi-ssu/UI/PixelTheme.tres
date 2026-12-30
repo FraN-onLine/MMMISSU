@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3]
+
+[ext_resource type="FontFile" uid="uid://2hhimlqam6my" path="res://Assets/Font/woodland-forest/WOODLAND FOREST.ttf" id="1_font"]
+
+[resource]
+default_font = ExtResource("1_font")

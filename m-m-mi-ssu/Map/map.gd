@@ -6,6 +6,10 @@ var _character_script = preload("res://Characters/character.gd")
 const CHARACTER_DIARY_SCENE = preload("res://UI/CharacterDiary.tscn")
 const MAP_CURSOR_TEXTURE: Texture2D = preload("res://Assets/UI/map_cursor.svg")
 
+@onready var unlock_popup_container: VBoxContainer = $UnlockPopupContainer
+
+var _unlock_popups: Array[Control] = []
+
 # Location configs: button node name -> location script and its route character.
 var location_configs: Dictionary = {
 	"AdminBldgButton": {
@@ -84,6 +88,7 @@ var location_configs: Dictionary = {
 
 func _ready():
 	Input.set_custom_mouse_cursor(MAP_CURSOR_TEXTURE, Input.CURSOR_ARROW, Vector2(5, 3))
+	unlock_popup_container.hide()
 
 	# Keep character state (trust/has_met) across map <-> dialog scene changes.
 	# Load Character resources from disk so portraits are properly assigned.
@@ -118,19 +123,41 @@ func _ready():
 
 	_restore_unlocked_routes()
 
-	var diary_button := Button.new()
-	diary_button.name = "DiaryButton"
-	diary_button.text = "Character Diary"
-	diary_button.position = Vector2(140, 1)
-	diary_button.custom_minimum_size = Vector2(150, 40)
-	add_child(diary_button)
-
 	# Wire up every Button child of the Map.
 	for child in get_children():
 		if child is Button:
 			_setup_button(child)
 
 	_refresh_buttons()
+	if not GameData.pending_route_unlock_popups.is_empty():
+		_show_route_unlock_popups()
+
+func _show_route_unlock_popups() -> void:
+	for popup in _unlock_popups:
+		popup.queue_free()
+	_unlock_popups.clear()
+	unlock_popup_container.show()
+	for index in GameData.pending_route_unlock_popups.size():
+		var popup := Label.new()
+		popup.text = GameData.pending_route_unlock_popups[index]
+		popup.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		popup.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		popup.add_theme_font_size_override("font_size", 22)
+		popup.add_theme_color_override("font_color", Color(1, 0.88, 0.58, 1))
+		popup.modulate.a = 0.0
+		popup.position = Vector2(0, 28.0 * index)
+		unlock_popup_container.add_child(popup)
+		_unlock_popups.append(popup)
+		var tween := create_tween()
+		tween.tween_property(popup, "modulate:a", 1.0, 0.45).set_delay(0.12 * index)
+		tween.tween_property(popup, "position:y", popup.position.y - 22.0, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.tween_interval(1.2)
+		tween.tween_property(popup, "modulate:a", 0.0, 0.6)
+		tween.finished.connect(popup.queue_free)
+	GameData.pending_route_unlock_popups.clear()
+	get_tree().create_timer(4.5).timeout.connect(func():
+		unlock_popup_container.hide()
+	)
 
 func _setup_button(button: Button):
 	if button.name == "DiaryButton":
@@ -151,9 +178,6 @@ func _setup_button(button: Button):
 
 	var display_name: String = button.text.strip_edges()
 	button.set_meta("display_name", display_name)
-	button.text = ""
-	button.flat = true
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 	# Instance the location script (extends dialogs -> RefCounted).
 	var location_script = load(config["script_path"])
@@ -166,13 +190,13 @@ func _setup_button(button: Button):
 	# _ready sets event_priority; call it manually since we don't add to tree.
 	location.call("_ready")
 
-	button.pressed.connect(func(): _enter_location(location, config["loc_name"]))
+	var background_texture: Texture2D = button.get_meta("background_texture", null)
+	button.pressed.connect(func(): _enter_location(location, config["loc_name"], background_texture))
 	_button_set_available(button, false, location, config["loc_name"], config.get("character_name", ""), config.get("unlock_flag", ""))
 
 func _button_set_available(button: Button, available: bool, location = null, loc_name: String = "", character_name: String = "", unlock_flag: String = ""):
 	button.disabled = not available
 	button.tooltip_text = str(button.get_meta("display_name", button.text))
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if available else Control.CURSOR_ARROW
 
 	var locked_art: TextureRect = button.get_node_or_null("BuildingLocked")
 	var available_art: TextureRect = button.get_node_or_null("BuildingAvailable")
@@ -207,7 +231,7 @@ func _refresh_buttons():
 
 func _restore_unlocked_routes() -> void:
 	var admin_completed := GameData.get_location_completed("adminbldg")
-	var intro_finished := GameData.has_flag("intro_complete") or "intro" in admin_completed
+	var intro_finished := GameData.has_flag("intro_complete") or "first_meeting" in admin_completed
 	for character_name in ["Nicoe", "Casey", "Alleccis"]:
 		var character: Character = GameData.characters.get(character_name, null)
 		if character != null and character.plotline_unlocked:
@@ -226,9 +250,10 @@ func _restore_unlocked_routes() -> void:
 			character.plotline_unlocked = true
 			GameData.set_flag(route_flag)
 
-func _enter_location(location, loc_name: String):
+func _enter_location(location, loc_name: String, background_texture: Texture2D = null):
 	GameData.current_location = location
 	GameData.current_location_name = loc_name
+	GameData.current_location_background = background_texture
 	Transition.call_deferred("go_to", "res://UI/dialog.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
 
 func _open_character_diary():

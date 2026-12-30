@@ -24,11 +24,14 @@ Transition="*res://Autoload/Transition.tscn"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
+
+[gui]
+
+theme/custom="res://UI/PixelTheme.tres"
 
 [rendering]
 

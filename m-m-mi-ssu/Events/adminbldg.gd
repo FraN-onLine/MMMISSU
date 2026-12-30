@@ -7,5 +7,4 @@ extends dialogs
 
 func _ready():
 	locname = "adminbldg"
-	# The resource-backed intro replaces the earlier two-line legacy test.
-	event_priority = ["intro"]
+	event_priority = ["first_meeting"]

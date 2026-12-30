@@ -11,6 +11,8 @@ var flags: Dictionary[String, bool] = {}
 # The location currently being played (set by Map before switching to Dialog).
 var current_location = null
 var current_location_name: String = ""
+var current_location_background: Texture2D = null
+var pending_route_unlock_popups: Array[String] = []
 
 func _ready():
 	# Load all dialog events from Dialogs/ so locations can look them up.
@@ -263,6 +265,8 @@ func reset_game():
 	flags.clear()
 	current_location = null
 	current_location_name = ""
+	current_location_background = null
+	pending_route_unlock_popups.clear()
 	var autosave_path := ProjectSettings.globalize_path(_save_path_for_slot(AUTOSAVE_SLOT))
 	if FileAccess.file_exists(_save_path_for_slot(AUTOSAVE_SLOT)) and DirAccess.remove_absolute(autosave_path) != OK:
 		push_error("GameData: failed to remove the previous autosave at %s." % autosave_path)

@@ -16,7 +16,9 @@ signal location_finished  # Emitted when a location visit ends; the player retur
 @onready var background = $Background
 @onready var option_button_1 = $OptionButton1
 @onready var option_button_2 = $OptionButton2
-@onready var choice_prompt = $ChoicePrompt
+
+var _speaker_base_positions: Dictionary = {}
+var _active_speaker_slot := 0
 
 # Dialog state
 var location: dialogs  # The location script (e.g. adminbldg) providing events.
@@ -26,6 +28,12 @@ var current_event: DialogEvent = null
 var current_entry_index: int = 0
 var waiting_for_input: bool = false  # Set true while a regular entry is on screen.
 var _last_speaker: String = ""  # Speaker of the most recent line, for option trust gains.
+var _full_dialog_text := ""
+var _visible_dialog_chars := 0
+var _typewriter_elapsed := 0.0
+var _is_typing := false
+
+const TYPEWRITER_CHAR_SECONDS := 0.035
 
 # Stored option-button callables so they can be disconnected cleanly.
 var _opt1_callable: Callable
@@ -52,9 +60,38 @@ var _slot_emotions := {1: "Neutral", 2: "Neutral"}
 var _portrait_cache: Dictionary = {}
 
 func _ready():
+	_speaker_base_positions = {
+		speaker1: speaker1.position,
+		speaker2: speaker2.position,
+	}
+	if GameData.current_location_background != null:
+		background.texture = GameData.current_location_background
 	# When this scene is loaded standalone, GameData tells us which location to run.
 	if GameData.current_location != null:
 		run_location(GameData.current_location, GameData.characters)
+
+func _process(_delta: float):
+	if _is_typing:
+		_typewriter_elapsed += _delta
+		var chars_to_show := mini(
+			_full_dialog_text.length(),
+			int(_typewriter_elapsed / TYPEWRITER_CHAR_SECONDS)
+		)
+		if chars_to_show > _visible_dialog_chars:
+			_visible_dialog_chars = chars_to_show
+			dialog_label.text = _full_dialog_text.substr(0, _visible_dialog_chars)
+		if _visible_dialog_chars >= _full_dialog_text.length():
+			_is_typing = false
+
+	var active_sprite: Sprite2D = null
+	if _active_speaker_slot == 1:
+		active_sprite = speaker1
+	elif _active_speaker_slot == 2:
+		active_sprite = speaker2
+	if active_sprite == null or not active_sprite.visible:
+		return
+	var bob := sin(Time.get_ticks_msec() * 0.0022) * 1.5
+	active_sprite.position = _speaker_base_positions[active_sprite] + Vector2(0.0, bob)
 
 # Call this to start a location. Runnable events play in priority order before
 # the scene returns to the map.
@@ -114,19 +151,23 @@ func _show_entry():
 	var emotion: String = entry.emotion
 	var trust_gain: float = entry.trust_gain
 	var next_index: int = entry.next_index
+	var narrative_speaker := speaker.to_lower() in ["narrator", "narration", "thought", "thoughts"]
 
 	name_label.text = speaker
-	dialog_label.text = text
-	dialog_label.offset_bottom = 594.0
-	choice_prompt.hide()
+	_start_typewriter(text)
 	option_button_1.hide()
 	option_button_2.hide()
 	_last_speaker = speaker
 	_apply_trust_gain(speaker, trust_gain)
-	_set_speaker_portrait(speaker, emotion, in_position)
+	if narrative_speaker:
+		_active_speaker_slot = 0
+		speaker1.modulate = INACTIVE_SPEAKER_COLOR
+		speaker2.modulate = INACTIVE_SPEAKER_COLOR
+	else:
+		_set_speaker_portrait(speaker, emotion, in_position)
 
 	# Grey out both characters if requested.
-	if entry.grey_out_both:
+	if entry.grey_out_both or narrative_speaker:
 		speaker1.modulate = INACTIVE_SPEAKER_COLOR
 		speaker2.modulate = INACTIVE_SPEAKER_COLOR
 
@@ -148,9 +189,25 @@ func _set_next_target(idx: int):
 
 # Called by _input when the player advances a regular entry.
 func _advance_entry():
+	if _is_typing:
+		_finish_typewriter()
+		return
 	waiting_for_input = false
 	current_entry_index = _next_target_index
 	_show_entry()
+
+func _start_typewriter(text: String) -> void:
+	_full_dialog_text = text
+	_visible_dialog_chars = 0
+	_typewriter_elapsed = 0.0
+	_is_typing = true
+	dialog_label.text = ""
+	waiting_for_input = true
+
+func _finish_typewriter() -> void:
+	_visible_dialog_chars = _full_dialog_text.length()
+	dialog_label.text = _full_dialog_text
+	_is_typing = false
 
 func _input(event: InputEvent):
 	if not waiting_for_input:
@@ -165,8 +222,6 @@ func _input(event: InputEvent):
 # Shows the two option buttons for an options entry.
 # DialogEntry option branch fields: option1_text, option1_gain, option1_next, option2_text, option2_gain, option2_next
 func _show_options(entry: DialogEntry):
-	dialog_label.offset_bottom = 468.0
-	choice_prompt.show()
 	waiting_for_input = false
 
 	var opt1_text: String = entry.option1_text if entry.option1_text != "" else "Option 1"
@@ -196,8 +251,8 @@ func _show_options(entry: DialogEntry):
 func _on_option_picked(trust_gain: float, next_index: int, flags_to_set: Array):
 	option_button_1.hide()
 	option_button_2.hide()
-	choice_prompt.hide()
 	waiting_for_input = false
+	_is_typing = false
 	_apply_trust_gain(_last_speaker, trust_gain)
 	GameData.set_flags(flags_to_set)
 	var entries = current_event.entries if current_event != null else []
@@ -211,6 +266,7 @@ func _on_option_picked(trust_gain: float, next_index: int, flags_to_set: Array):
 
 func _set_speaker_portrait(speaker: String, emotion: String, in_position: int):
 	var position: int = in_position if in_position == 1 or in_position == 2 else 1
+	_active_speaker_slot = position
 	var character: Character = characters.get(speaker, null)
 	if character:
 		character.has_met = true
@@ -274,17 +330,19 @@ func _show():
 	speaker2.hide()
 	option_button_1.hide()
 	option_button_2.hide()
-	choice_prompt.hide()
 
 func _hide():
 	visible = false
+	_is_typing = false
+	_active_speaker_slot = 0
+	speaker1.position = _speaker_base_positions.get(speaker1, speaker1.position)
+	speaker2.position = _speaker_base_positions.get(speaker2, speaker2.position)
 	speaker1.texture = null
 	speaker2.texture = null
 	speaker1.hide()
 	speaker2.hide()
 	option_button_1.hide()
 	option_button_2.hide()
-	choice_prompt.hide()
 	_slot_speakers = {1: "", 2: ""}
 	_slot_emotions = {1: "Neutral", 2: "Neutral"}
 
@@ -306,6 +364,7 @@ func _location_done():
 			if char:
 				GameData.set_flag("route_%s_unlocked" % name.to_snake_case())
 				char.plotline_unlocked = true
+		GameData.pending_route_unlock_popups = ["COE unlocked", "CAS unlocked", "CCIS unlocked"]
 	GameData.save_autosave()
 	GameData.current_location = null
 	GameData.current_location_name = ""

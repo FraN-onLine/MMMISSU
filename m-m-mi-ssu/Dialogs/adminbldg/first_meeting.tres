@@ -1,0 +1,201 @@
+[gd_resource type="Resource" script_class="DialogEvent" load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://UI/DialogEvent.gd" id="1_event"]
+[ext_resource type="Script" path="res://UI/DialogEntry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="entry_0"]
+script = ExtResource("2_entry")
+speaker = "Nicoe"
+in_position = 1
+dialog = "OH YO! Fresh meat"
+emotion = "Happy"
+trust_gain = 0.0
+next_index = 1
+
+[sub_resource type="Resource" id="entry_1"]
+script = ExtResource("2_entry")
+index = 1
+speaker = "Casey"
+in_position = 2
+dialog = "Oh what do we have here?"
+emotion = "Happy"
+next_index = 2
+
+[sub_resource type="Resource" id="entry_2"]
+script = ExtResource("2_entry")
+index = 2
+speaker = "Thoughts"
+dialog = "oh…. My seniors… they look… welcoming"
+emotion = "Neutral"
+grey_out_both = true
+next_index = 3
+
+[sub_resource type="Resource" id="entry_3"]
+script = ExtResource("2_entry")
+index = 3
+speaker = "Nicoe"
+in_position = 1
+dialog = "So Which College are you enrolling to?, COE right?"
+emotion = "Neutral"
+next_index = 4
+
+[sub_resource type="Resource" id="entry_4"]
+script = ExtResource("2_entry")
+index = 4
+is_option_branch = true
+option1_text = "COE probably"
+option1_gain = 0.5
+option1_next = 5
+option2_text = "Ermmm…. Not sure"
+option2_gain = -0.5
+option2_next = 6
+
+[sub_resource type="Resource" id="entry_5"]
+script = ExtResource("2_entry")
+index = 5
+speaker = "Nicoe"
+in_position = 1
+dialog = "Radicallll that’s why i like you already"
+emotion = "Happy"
+next_index = 7
+
+[sub_resource type="Resource" id="entry_6"]
+script = ExtResource("2_entry")
+index = 6
+speaker = "Nicoe"
+in_position = 1
+dialog = "……. Wrong answer dude"
+emotion = "Angry"
+next_index = 7
+
+[sub_resource type="Resource" id="entry_7"]
+script = ExtResource("2_entry")
+index = 7
+speaker = "Aleccis"
+in_position = 2
+dialog = "You’re scaring the poor guy…"
+emotion = "Embarrassed"
+next_index = 8
+
+[sub_resource type="Resource" id="entry_8"]
+script = ExtResource("2_entry")
+index = 8
+speaker = "Nicoe"
+in_position = 1
+dialog = "And who says you can talk?"
+emotion = "Angry"
+next_index = 9
+
+[sub_resource type="Resource" id="entry_9"]
+script = ExtResource("2_entry")
+index = 9
+speaker = "Aleccis"
+in_position = 2
+dialog = "Just saying…."
+emotion = "Neutral"
+next_index = 10
+
+[sub_resource type="Resource" id="entry_10"]
+script = ExtResource("2_entry")
+index = 10
+speaker = "Casey"
+in_position = 2
+dialog = "Before those two goes on into a fight, Hi! I’m Casey. From the College of Arts and Sciences"
+emotion = "Happy"
+next_index = 11
+
+[sub_resource type="Resource" id="entry_11"]
+script = ExtResource("2_entry")
+index = 11
+speaker = "Nicoe"
+in_position = 1
+dialog = "And My Name’s Nicoe, Your’s truly, excellence at it’s finest"
+emotion = "Happy"
+next_index = 12
+
+[sub_resource type="Resource" id="entry_12"]
+script = ExtResource("2_entry")
+index = 12
+speaker = "Aleccis"
+in_position = 2
+dialog = "And i’m.."
+emotion = "Neutral"
+next_index = 13
+
+[sub_resource type="Resource" id="entry_13"]
+script = ExtResource("2_entry")
+index = 13
+speaker = "Nicoe"
+in_position = 1
+dialog = "and He’s Aleccis, from the College of Computing and Information Sciences"
+emotion = "Neutral"
+next_index = 14
+
+[sub_resource type="Resource" id="entry_14"]
+script = ExtResource("2_entry")
+index = 14
+speaker = "Aleccis"
+in_position = 2
+dialog = "Uhuh whatever he said.."
+emotion = "Flustered"
+next_index = 15
+
+[sub_resource type="Resource" id="entry_15"]
+script = ExtResource("2_entry")
+index = 15
+speaker = "Nicoe"
+in_position = 1
+dialog = "AND i am NICOE!"
+emotion = "Happy"
+next_index = 16
+
+[sub_resource type="Resource" id="entry_16"]
+script = ExtResource("2_entry")
+index = 16
+speaker = "Aleccis"
+in_position = 2
+dialog = "Pretty sure they’ve heard of that already Nicoe.."
+emotion = "Neutral"
+next_index = 17
+
+[sub_resource type="Resource" id="entry_17"]
+script = ExtResource("2_entry")
+index = 17
+speaker = "Nicoe"
+in_position = 1
+dialog = "Of College of ENGINEERING, COE!"
+emotion = "Happy"
+next_index = 18
+
+[sub_resource type="Resource" id="entry_18"]
+script = ExtResource("2_entry")
+index = 18
+speaker = "Casey"
+in_position = 2
+dialog = "Psst… don’t mind those two weirdos, they might be numbskulls, but they are my numbskulls."
+emotion = "Happy"
+next_index = 19
+
+[sub_resource type="Resource" id="entry_19"]
+script = ExtResource("2_entry")
+index = 19
+speaker = "Casey"
+in_position = 2
+dialog = "Come find us anytime. Maybe the next hello will turn into a story. Wink wink~"
+emotion = "Happy"
+next_index = 20
+
+[sub_resource type="Resource" id="entry_20"]
+script = ExtResource("2_entry")
+index = 20
+speaker = "Narrator"
+dialog = "[You set off, wondering what Journey awaits you next.]"
+emotion = "Neutral"
+grey_out_both = true
+next_index = -1
+
+[resource]
+script = ExtResource("1_event")
+event_name = "first_meeting"
+unlock_flags = Array[String](["intro_complete", "route_nicoe_unlocked", "route_casey_unlocked", "route_alleccis_unlocked"])
+entries = [SubResource("entry_0"), SubResource("entry_1"), SubResource("entry_2"), SubResource("entry_3"), SubResource("entry_4"), SubResource("entry_5"), SubResource("entry_6"), SubResource("entry_7"), SubResource("entry_8"), SubResource("entry_9"), SubResource("entry_10"), SubResource("entry_11"), SubResource("entry_12"), SubResource("entry_13"), SubResource("entry_14"), SubResource("entry_15"), SubResource("entry_16"), SubResource("entry_17"), SubResource("entry_18"), SubResource("entry_19"), SubResource("entry_20")]

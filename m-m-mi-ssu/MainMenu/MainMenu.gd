@@ -5,17 +5,17 @@ class_name MainMenu
 # Handles New Game, Continue (latest save), Save / Load slots and Quit.
 # The map scene can also return here via its "Main Menu" button.
 
-@onready var new_game_button = $ButtonContainer/NewGameButton
-@onready var continue_button = $ButtonContainer/ContinueButton
-@onready var load_button = $ButtonContainer/LoadButton
-@onready var save_button = $ButtonContainer/SaveButton
-@onready var dialogue_builder_button = $ButtonContainer/DialogueBuilderButton
-@onready var quit_button = $ButtonContainer/QuitButton
+@onready var new_game_button = $MenuPanel/MenuMargin/MenuLayout/ButtonContainer/NewGameButton
+@onready var continue_button = $MenuPanel/MenuMargin/MenuLayout/ButtonContainer/ContinueButton
+@onready var load_button = $MenuPanel/MenuMargin/MenuLayout/ButtonContainer/LoadButton
+@onready var save_button = $MenuPanel/MenuMargin/MenuLayout/ButtonContainer/SaveButton
+@onready var dialogue_builder_button = $MenuPanel/MenuMargin/MenuLayout/ButtonContainer/DialogueBuilderButton
+@onready var quit_button = $MenuPanel/MenuMargin/MenuLayout/ButtonContainer/QuitButton
 
 @onready var slot_panel = $SaveLoadPanel
-@onready var slot_panel_title = $SaveLoadPanel/TitleLabel
-@onready var back_button = $SaveLoadPanel/BackButton
-@onready var slot_rows = $SaveLoadPanel/SlotRows
+@onready var slot_panel_title = $SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/TitleLabel
+@onready var back_button = $SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/BackButton
+@onready var slot_rows = $SaveLoadPanel/SaveLoadMargin/SaveLoadLayout/SlotRows
 
 # "save" or "load" while the slot panel is open.
 var _mode: String = ""

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db31c72nei7pv"
-path="res://.godot/imported/amu_heart.svg-ad8215ab0960a42621ab78d043fb2ec2.ctex"
+uid="uid://0bf551lijxtn"
+path="res://.godot/imported/amu_heart.png-2618bd2fcfbc1c254c3b432da66d62a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Transitions/amu_heart.svg"
-dest_files=["res://.godot/imported/amu_heart.svg-ad8215ab0960a42621ab78d043fb2ec2.ctex"]
+source_file="res://Assets/UI/Transitions/amu_heart.png"
+dest_files=["res://.godot/imported/amu_heart.png-2618bd2fcfbc1c254c3b432da66d62a7.ctex"]
 
 [params]
 
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

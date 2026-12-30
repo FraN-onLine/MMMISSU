@@ -65,7 +65,19 @@ func set_flag(flag_name: String, value: bool = true) -> void:
 	if normalized_name == "":
 		push_warning("GameData: ignoring an empty flag name.")
 		return
+	var was_set: bool = bool(flags.get(normalized_name, false))
 	flags[normalized_name] = value
+	if value and not was_set:
+		var route_label: String = ""
+		match normalized_name:
+			"route_nicoe_unlocked":
+				route_label = "COE unlocked"
+			"route_casey_unlocked":
+				route_label = "CAS unlocked"
+			"route_alleccis_unlocked":
+				route_label = "CCIS unlocked"
+		if route_label != "" and route_label not in pending_route_unlock_popups:
+			pending_route_unlock_popups.append(route_label)
 
 func set_flags(flag_names: Array) -> void:
 	for flag_name in flag_names:

@@ -14,6 +14,6 @@ next_index = -1
 [resource]
 script = ExtResource("1_dialog_event")
 event_name = "vethany_intro"
-prerequisites = ["adminbldg.intro"]
+prerequisites = []
 required_flags = Array[String](["route_vethany_unlocked"])
 entries = [SubResource("1")]

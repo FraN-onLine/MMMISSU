@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c5ux8fv5yrss1" path="res://Assets/Locations/campus_buildings.svg" id="3_buildings"]
 [ext_resource type="Texture2D" uid="uid://dpmk3dscvmgxh" path="res://Assets/Locations/General-Background.png" id="4_general"]
 [ext_resource type="Theme" path="res://UI/PixelTheme.tres" id="5_theme"]
+[ext_resource type="Texture2D" uid="uid://d3iqrkujjbjqr" path="res://Assets/UI/pixel_arrow.png" id="6_arrow"]
 
 [sub_resource type="AtlasTexture" id="AdminLocked"]
 atlas = ExtResource("3_buildings")
@@ -103,6 +104,22 @@ mouse_filter = 2
 texture = SubResource("AdminAvailable")
 stretch_mode = 5
 
+[node name="AvailableArrow" type="TextureRect" parent="AdminBldgButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
+
 [node name="LibraryButton" type="Button" parent="." unique_id=629018470]
 layout_mode = 0
 offset_left = 421.0
@@ -137,6 +154,22 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("LibraryAvailable")
 stretch_mode = 5
+
+[node name="AvailableArrow" type="TextureRect" parent="LibraryButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
 
 [node name="CCISButton" type="Button" parent="." unique_id=1921985639]
 layout_mode = 0
@@ -174,6 +207,22 @@ mouse_filter = 2
 texture = SubResource("CollegeAvailable")
 stretch_mode = 5
 
+[node name="AvailableArrow" type="TextureRect" parent="CCISButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
+
 [node name="CASButton" type="Button" parent="." unique_id=788647513]
 layout_mode = 0
 offset_left = 215.0
@@ -209,6 +258,22 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("CollegeAvailable")
 stretch_mode = 5
+
+[node name="AvailableArrow" type="TextureRect" parent="CASButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
 
 [node name="COEButton" type="Button" parent="." unique_id=259667140]
 layout_mode = 0
@@ -246,6 +311,22 @@ mouse_filter = 2
 texture = SubResource("CollegeAvailable")
 stretch_mode = 5
 
+[node name="AvailableArrow" type="TextureRect" parent="COEButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
+
 [node name="CAFSDButton" type="Button" parent="." unique_id=455284292]
 layout_mode = 0
 offset_left = 643.0
@@ -281,6 +362,22 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("CollegeAvailable")
 stretch_mode = 5
+
+[node name="AvailableArrow" type="TextureRect" parent="CAFSDButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
 
 [node name="TeatroButton" type="Button" parent="." unique_id=197493848]
 layout_mode = 0
@@ -318,6 +415,22 @@ mouse_filter = 2
 texture = SubResource("TeatroAvailable")
 stretch_mode = 5
 
+[node name="AvailableArrow" type="TextureRect" parent="TeatroButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
+
 [node name="CoveredCourtButton" type="Button" parent="." unique_id=964903213]
 layout_mode = 0
 offset_left = 950.0
@@ -353,6 +466,22 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("CourtAvailable")
 stretch_mode = 5
+
+[node name="AvailableArrow" type="TextureRect" parent="CoveredCourtButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
 
 [node name="COLButton" type="Button" parent="." unique_id=2034826236]
 layout_mode = 0
@@ -390,6 +519,22 @@ mouse_filter = 2
 texture = SubResource("CollegeAvailable")
 stretch_mode = 5
 
+[node name="AvailableArrow" type="TextureRect" parent="COLButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
+
 [node name="CBEAButton" type="Button" parent="." unique_id=1140522012]
 layout_mode = 0
 offset_left = 1078.0
@@ -425,6 +570,22 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("CollegeAvailable")
 stretch_mode = 5
+
+[node name="AvailableArrow" type="TextureRect" parent="CBEAButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
 
 [node name="COMButton" type="Button" parent="." unique_id=1905865005]
 layout_mode = 0
@@ -462,6 +623,22 @@ mouse_filter = 2
 texture = SubResource("CollegeAvailable")
 stretch_mode = 5
 
+[node name="AvailableArrow" type="TextureRect" parent="COMButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
+
 [node name="CHSButton" type="Button" parent="." unique_id=342547844]
 layout_mode = 0
 offset_left = 972.0
@@ -497,6 +674,22 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("CollegeAvailable")
 stretch_mode = 5
+
+[node name="AvailableArrow" type="TextureRect" parent="CHSButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_arrow")
+stretch_mode = 5
+texture_filter = 1
 
 [node name="MainMenuButton" type="Button" parent="." unique_id=1286608618]
 layout_mode = 0

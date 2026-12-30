@@ -26,5 +26,5 @@ option2_flags_to_set = Array[String](["route_melchsidek_unlocked", "melchsidek_o
 [resource]
 script = ExtResource("1_dialog_event")
 event_name = "hallway_note"
-prerequisites = ["adminbldg.intro"]
+prerequisites = []
 entries = [SubResource("1"), SubResource("2")]

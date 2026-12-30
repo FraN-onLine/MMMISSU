@@ -86,17 +86,18 @@ func _show_unknown_page() -> void:
 	profile_name.text = "???"
 	profile_status.text = "NOT MET"
 	profile_portrait.texture = UNKNOWN_STUDENT_TEXTURE
-	profile_facts.text = "College: ???\nBirthday: ???\nCourse: ???\n\nAbout: ???\n\nLikes: ???\nDislikes: ???"
+	profile_facts.text = "College: ???\nBirthday: ???\nCourse: ???\nTrust: ---\n\nAbout: ???\n\nLikes: ???\nDislikes: ???"
 	profile_hint.text = "Meet this student on campus to fill this page."
 
 func _show_character_page(character: Character) -> void:
 	profile_name.text = character.name
 	profile_status.text = "MET"
 	profile_portrait.texture = character.get_portrait("Neutral")
-	profile_facts.text = "College: %s\nBirthday: %s\nCourse: %s\n\nAbout: %s\n\nLikes: %s\nDislikes: %s" % [
+	profile_facts.text = "College: %s\nBirthday: %s\nCourse: %s\nTrust: %.1f / 10\n\nAbout: %s\n\nLikes: %s\nDislikes: %s" % [
 		_display_value(character.college),
 		_display_value(character.birthday),
 		_display_value(character.course),
+		character.current_trust,
 		_display_value(character.description),
 		_display_list(character.likes),
 		_display_list(character.dislikes),

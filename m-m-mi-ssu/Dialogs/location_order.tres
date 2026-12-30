@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="DialogLocationOrder" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DialogLocationOrder" format=3]
 
 [ext_resource type="Script" path="res://UI/DialogLocationOrder.gd" id="1_order"]
 
@@ -6,17 +6,17 @@
 script = ExtResource("1_order")
 event_order = {
 "adminbldg": Array[String](["intro"]),
-"cas": Array[String](["casey_intro"]),
-"coe": Array[String](["nicoe_intro"]),
-"ccis": Array[String](["alleccis_intro"]),
 "cafsd": Array[String](["cafsidee_intro"]),
-"cvm": Array[String](["vethany_intro"]),
+"cas": Array[String](["casey_intro"]),
 "cbea": Array[String](["bea_intro"]),
+"cc": Array[String](["court_break"]),
+"ccis": Array[String](["alleccis_intro"]),
 "chs": Array[String](["melchsidek_intro"]),
 "cod": Array[String](["cody_intro"]),
-"library": Array[String](["quiet_corner"]),
-"teatro": Array[String](["open_rehearsal"]),
-"cc": Array[String](["court_break"]),
+"coe": Array[String](["nicoe_intro"]),
 "col": Array[String](["hallway_note"]),
-"com": Array[String](["campus_clinic"])
+"com": Array[String](["campus_clinic"]),
+"cvm": Array[String](["vethany_intro"]),
+"library": Array[String](["quiet_corner"]),
+"teatro": Array[String](["open_rehearsal"])
 }

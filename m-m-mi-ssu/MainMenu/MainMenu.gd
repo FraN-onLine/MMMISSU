@@ -39,10 +39,22 @@ func _ready():
 	_update_continue_button()
 	_refresh_slot_info()
 
-# Starts a brand new game and opens the map.
+# Starts a brand new game and asks the player which save slot to use.
 func _on_new_game_pressed():
-	GameData.reset_game()
-	Transition.call_deferred("go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
+	_mode = "new"
+	slot_panel_title.text = "Choose Save Slot"
+	slot_panel.show()
+	_refresh_slot_info()
+
+func _on_slot_save_pressed(slot: int):
+	if _mode == "new":
+		GameData.reset_game()
+		GameData.save_game(slot)
+		slot_panel.hide()
+		Transition.call_deferred("go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
+		return
+	GameData.save_game(slot)
+	_refresh_slot_info()
 
 # Continues from the newest save slot.
 func _on_continue_pressed():
@@ -82,10 +94,6 @@ func _on_slot_load_pressed(slot: int):
 		Transition.call_deferred("go_to", "res://Map/map.tscn", Transition.TYPE_HEART_SPIRAL, 0.9)
 
 # Saves the current game to the chosen slot and refreshes the slot info.
-func _on_slot_save_pressed(slot: int):
-	GameData.save_game(slot)
-	_refresh_slot_info()
-
 # Connects the Load/Save buttons for one slot row.
 func _connect_slot_buttons(slot: int):
 	var row = slot_rows.get_node_or_null("Row" + str(slot))

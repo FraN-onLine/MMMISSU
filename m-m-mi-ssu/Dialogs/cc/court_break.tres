@@ -26,5 +26,5 @@ option2_flags_to_set = Array[String](["route_bea_unlocked", "bea_people_watching
 [resource]
 script = ExtResource("1_dialog_event")
 event_name = "court_break"
-prerequisites = ["adminbldg.intro"]
+prerequisites = []
 entries = [SubResource("1"), SubResource("2")]

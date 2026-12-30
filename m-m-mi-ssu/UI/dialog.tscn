@@ -77,10 +77,13 @@ offset_left = 83.0
 offset_top = 333.0
 offset_right = 177.0
 offset_bottom = 365.0
+custom_minimum_size = Vector2(94, 32)
 theme_override_colors/font_color = Color(1, 0.96, 0.98, 1)
 theme_override_fonts/font = ExtResource("5_font")
 theme_override_font_sizes/font_size = 32
 text = "Speaker"
+clip_text = true
+vertical_alignment = 1
 
 [node name="Panel" type="Panel" parent="." unique_id=1004762868]
 offset_left = 37.0
@@ -102,11 +105,14 @@ offset_left = 69.0
 offset_top = 390.0
 offset_right = 1090.0
 offset_bottom = 594.0
+size = Vector2(1021.0, 204.0)
 theme_override_colors/font_color = Color(1, 0.96, 0.98, 1)
 theme_override_fonts/font = ExtResource("5_font")
 theme_override_font_sizes/font_size = 24
 text = "Dialogue goes here."
 autowrap_mode = 3
+clip_text = false
+vertical_alignment = 0
 
 [node name="Speaker1" type="Sprite2D" parent="." unique_id=2095098626]
 z_index = -1

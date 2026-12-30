@@ -9,6 +9,7 @@ const MAP_CURSOR_TEXTURE: Texture2D = preload("res://Assets/UI/map_cursor.svg")
 @onready var unlock_popup_container: VBoxContainer = $UnlockPopupContainer
 
 var _unlock_popups: Array[Control] = []
+var _arrow_base_positions: Dictionary = {}
 
 # Location configs: button node name -> location script and its route character.
 var location_configs: Dictionary = {
@@ -89,6 +90,11 @@ var location_configs: Dictionary = {
 func _ready():
 	Input.set_custom_mouse_cursor(MAP_CURSOR_TEXTURE, Input.CURSOR_ARROW, Vector2(5, 3))
 	unlock_popup_container.hide()
+	for button in get_children():
+		if button is Button:
+			var arrow: TextureRect = button.get_node_or_null("AvailableArrow")
+			if arrow != null:
+				_arrow_base_positions[arrow] = arrow.position
 
 	# Keep character state (trust/has_met) across map <-> dialog scene changes.
 	# Load Character resources from disk so portraits are properly assigned.
@@ -131,6 +137,14 @@ func _ready():
 	_refresh_buttons()
 	if not GameData.pending_route_unlock_popups.is_empty():
 		_show_route_unlock_popups()
+
+func _process(_delta: float) -> void:
+	for arrow in _arrow_base_positions:
+		if not arrow.visible:
+			continue
+		var phase := float(_arrow_base_positions.keys().find(arrow)) * 0.7
+		var bob := sin(Time.get_ticks_msec() * 0.0018 + phase) * 3.0
+		arrow.position = _arrow_base_positions[arrow] + Vector2(0.0, bob)
 
 func _show_route_unlock_popups() -> void:
 	for popup in _unlock_popups:
@@ -200,9 +214,12 @@ func _button_set_available(button: Button, available: bool, location = null, loc
 
 	var locked_art: TextureRect = button.get_node_or_null("BuildingLocked")
 	var available_art: TextureRect = button.get_node_or_null("BuildingAvailable")
+	var arrow: TextureRect = button.get_node_or_null("AvailableArrow")
 	if locked_art != null and available_art != null:
 		locked_art.visible = not available
 		available_art.visible = available
+	if arrow != null:
+		arrow.visible = available
 
 	# Stash location data on the button for refresh.
 	button.set_meta("location", location)
@@ -225,22 +242,13 @@ func _refresh_buttons():
 				var character_unlocked := true
 				if character_name != "":
 					var character: Character = GameData.characters.get(character_name, null)
-					character_unlocked = character != null and (character.plotline_unlocked or GameData.has_flag(unlock_flag))
+					character_unlocked = GameData.has_flag(unlock_flag)
+					if character != null:
+						character_unlocked = character_unlocked or character.plotline_unlocked
 				available = character_unlocked and GameData.has_runnable_events(location)
 			_button_set_available(child, available, location, loc_name, character_name, unlock_flag)
 
 func _restore_unlocked_routes() -> void:
-	var admin_completed := GameData.get_location_completed("adminbldg")
-	var intro_finished := GameData.has_flag("intro_complete") or "first_meeting" in admin_completed
-	for character_name in ["Nicoe", "Casey", "Alleccis"]:
-		var character: Character = GameData.characters.get(character_name, null)
-		if character != null and character.plotline_unlocked:
-			intro_finished = true
-	if intro_finished:
-		GameData.set_flag("intro_complete")
-		for character_name in ["Nicoe", "Casey", "Alleccis"]:
-			GameData.set_flag("route_%s_unlocked" % character_name.to_snake_case())
-
 	for character_name in ["Nicoe", "Casey", "Alleccis", "Cafsidee", "Vethany", "Bea", "Melchsidek", "Cody"]:
 		var character: Character = GameData.characters.get(character_name, null)
 		if character == null:

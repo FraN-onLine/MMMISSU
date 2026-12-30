@@ -154,6 +154,10 @@ func _show_entry():
 	var narrative_speaker := speaker.to_lower() in ["narrator", "narration", "thought", "thoughts"]
 
 	name_label.text = speaker
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	dialog_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	dialog_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_start_typewriter(text)
 	option_button_1.hide()
 	option_button_2.hide()
@@ -202,6 +206,8 @@ func _start_typewriter(text: String) -> void:
 	_typewriter_elapsed = 0.0
 	_is_typing = true
 	dialog_label.text = ""
+	dialog_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	dialog_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	waiting_for_input = true
 
 func _finish_typewriter() -> void:
@@ -223,6 +229,8 @@ func _input(event: InputEvent):
 # DialogEntry option branch fields: option1_text, option1_gain, option1_next, option2_text, option2_gain, option2_next
 func _show_options(entry: DialogEntry):
 	waiting_for_input = false
+	dialog_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	dialog_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 
 	var opt1_text: String = entry.option1_text if entry.option1_text != "" else "Option 1"
 	var opt1_gain: float = entry.option1_gain
@@ -350,21 +358,12 @@ func _complete_current_event() -> void:
 	location.mark_event_completed(current_event_name)
 	if current_event != null:
 		GameData.set_flags(current_event.unlock_flags)
-	if GameData.current_location_name == "adminbldg" and current_event_name in ["intro", "first_meeting"]:
-		GameData.set_flag("intro_complete")
 	GameData.save_autosave()
 
 func _location_done():
 	_hide()
 	waiting_for_input = false
 	location_finished.emit()
-	if GameData.current_location_name == "adminbldg" and GameData.has_flag("intro_complete"):
-		for name in ["Nicoe", "Casey", "Alleccis"]:
-			var char: Character = GameData.characters.get(name, null)
-			if char:
-				GameData.set_flag("route_%s_unlocked" % name.to_snake_case())
-				char.plotline_unlocked = true
-		GameData.pending_route_unlock_popups = ["COE unlocked", "CAS unlocked", "CCIS unlocked"]
 	GameData.save_autosave()
 	GameData.current_location = null
 	GameData.current_location_name = ""

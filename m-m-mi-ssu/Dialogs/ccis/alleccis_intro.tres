@@ -16,6 +16,6 @@ grey_out_both = false
 [resource]
 script = ExtResource("1_dialog_event")
 event_name = "alleccis_intro"
-prerequisites = ["adminbldg.intro"]
+prerequisites = []
 required_flags = Array[String](["route_alleccis_unlocked"])
 entries = [SubResource("1")]

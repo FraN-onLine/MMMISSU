@@ -26,5 +26,5 @@ option2_flags_to_set = Array[String](["route_cafsidee_unlocked", "cafsidee_story
 [resource]
 script = ExtResource("1_dialog_event")
 event_name = "quiet_corner"
-prerequisites = ["adminbldg.intro"]
+prerequisites = []
 entries = [SubResource("1"), SubResource("2")]
